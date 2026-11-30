@@ -60,27 +60,27 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           backgroundImage: layers.join(', '),
           backgroundSize: layers.map((l) => (l === `url(${g})` ? 'auto' : 'cover')).join(', '),
           backgroundPosition: 'center',
-          display: 'flex', flexDirection: 'column', padding: `${SAFE}px 88px ${SAFE}px`, boxSizing: 'border-box',
+          display: 'flex', flexDirection: 'column', padding: `${SAFE}px 72px ${SAFE}px`, boxSizing: 'border-box',
         }}
       >
-        <div style={{ height: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ height: 840, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* 캔버스에 그리려면 CORS가 필요해서 서버가 대신 받아 준 이미지를 쓴다. 테두리 없이 그림자만. */}
           <img src={`${baseURL}/api/artworks/${art.id}/image`} crossOrigin="anonymous" alt=""
             style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', boxShadow: `0 36px 80px ${r.shadow}` }} />
         </div>
 
         {/* 미술관 벽의 작품 설명판처럼: 작품명·작가·연도 */}
-        <div style={{ marginTop: 64, display: 'flex', flexDirection: 'column', gap: 8, textShadow: TEXT_SHADOW }}>
-          <span style={{ fontFamily: theme.font.serif, fontSize: 40, fontWeight: 700, lineHeight: 1.3, ...clamp(2) }}>{art.title}</span>
+        <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 8, textShadow: TEXT_SHADOW }}>
+          <span style={{ fontFamily: theme.font.serif, fontSize: 40, fontWeight: 700, lineHeight: 1.3, ...clamp(1) }}>{art.title}</span>
           <span style={{ fontSize: 26, color: r.textMuted }}>{art.artist}{art.year ? ` · ${art.year}` : ''}</span>
           {art.medium && <span style={{ fontSize: 22, color: r.textMuted, letterSpacing: 0.5 }}>{art.medium}</span>}
         </div>
-        <span style={{ marginTop: 44, width: 80, height: 3, background: r.accent }} />
+        <span style={{ marginTop: 28, width: 80, height: 3, background: r.accent }} />
 
-        <p style={{ margin: '44px 0 0', fontFamily: theme.font.serif, fontSize: 50, lineHeight: 1.5, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(3) }}>
+        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 46, lineHeight: 1.5, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(2) }}>
           <span style={{ color: r.accent }}>“</span>{recommendation.inputText}<span style={{ color: r.accent }}>”</span>
         </p>
-        <p style={{ margin: '24px 0 0', fontSize: 28, lineHeight: 1.65, color: r.textMuted, ...clamp(3) }}>{recommendation.interpretation}</p>
+        <p style={{ margin: '18px 0 0', fontSize: 28, lineHeight: 1.65, color: r.textMuted, ...clamp(2) }}>{recommendation.interpretation}</p>
 
         <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 700, letterSpacing: 12, color: r.accent }}>ARTMO</span>
