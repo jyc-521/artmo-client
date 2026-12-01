@@ -153,8 +153,8 @@ const styles = css`
   .heart:hover svg { transform: scale(1.1); }
   .heart[aria-pressed='true'] svg { fill: ${r.accent}; }
   .heart:disabled { cursor: wait; opacity: 0.6; }
-  .quote.museum-quote { font-size: 21px; line-height: 1.65; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
-  @media (min-width: 900px) { .quote.museum-quote { font-size: 24px; } }
+  .quote.museum-quote { font-size: 17px; font-weight: 400; line-height: 1.75; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
+  @media (min-width: 900px) { .quote.museum-quote { font-size: 24px; font-weight: 600; line-height: 1.65; } }
   .companion { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
   .companion-label { color: ${r.accent}; opacity: 0.75; }
   .companion-dot { margin: 0 8px; opacity: 0.5; }
@@ -180,6 +180,12 @@ const styles = css`
   .my-sentence span { display: block; font-size: 12px; letter-spacing: 2px; color: ${r.accent}; opacity: 0.8; margin-bottom: 2px; }
 
   .room-stage { position: relative; padding: 24px 0; }
+  /* 모바일: 작품이 화면을 다 차지하지 않게 높이를 줄이고, 제목도 한 단계 작게 */
+  @media (max-width: 899px) {
+    .result-room .room-stage { padding: 12px 0 4px; }
+    .result-room .artwork-frame img { max-height: 46vh; }
+    .result-room .work-title { font-size: 19px; }
+  }
   /* 천장 조명: 화면 맨 위에서 작품 쪽으로 떨어지는 빛. 화면 전체 층이라 가장자리가 생기지 않는다. */
   .result-room::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 60% 55% at 50% 0%, ${r.spot}, transparent 75%),
