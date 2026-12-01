@@ -160,6 +160,21 @@ const styles = css`
   .companion-dot { margin: 0 8px; opacity: 0.5; }
   .companion-name { color: ${r.text}; opacity: 0.85; }
   .companion-tip { display: block; font-size: 12px; opacity: 0.7; }
+  .tag-line { margin: 0; font-size: 14px; letter-spacing: 0.5px; color: ${r.accent}; opacity: 0.8; white-space: pre-wrap; }
+  .source-line { font-size: 12px; color: ${r.textMuted}; opacity: 0.8; }
+  /* 주 행동: 작품의 평균 색(--tint)을 금빛과 섞어 입힌 버튼. 그림마다 색이 달라 배경 잔광과 어우러진다. */
+  .result-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+  .share-main { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px;
+    border: 0; border-radius: 999px; cursor: pointer; font-size: 16px; font-weight: 600; letter-spacing: 0.3px; color: #FFF7E6;
+    background: linear-gradient(120deg, color-mix(in srgb, var(--tint, #6b5a3e) 75%, #000 25%), color-mix(in srgb, var(--tint, #6b5a3e) 45%, ${r.accent} 55%));
+    box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--tint, #6b5a3e) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, filter 0.2s ease; }
+  .share-main:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .share-main:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .quiet-actions { display: flex; justify-content: center; gap: 4px 22px; flex-wrap: wrap; }
+  .quiet, body.room a.quiet { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; cursor: pointer; font-size: 14px; color: ${r.textMuted}; text-decoration: none; transition: color 0.2s ease; }
+  .quiet:hover, body.room a.quiet:hover { color: ${r.text}; }
+  .quiet:disabled { opacity: 0.5; cursor: wait; }
   .my-sentence { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
   .my-sentence span { display: block; font-size: 12px; letter-spacing: 2px; color: ${r.accent}; opacity: 0.8; margin-bottom: 2px; }
 

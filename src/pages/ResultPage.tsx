@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
@@ -79,7 +79,7 @@ export default function ResultPage() {
   };
 
   return (
-    <section className="page wide result-room">
+    <section className="page wide result-room" style={ambient.data ? ({ '--tint': ambient.data.tint } as CSSProperties) : undefined}>
       <div className={`room-ambient${ambient.data ? ' on' : ''}`} aria-hidden="true"
         style={ambient.data ? { backgroundImage: `url(${ambient.data.backdrop})` } : undefined} />
       <div className="result-layout">
@@ -114,25 +114,34 @@ export default function ResultPage() {
             {rec.isMine && <span className="companion-tip">스토리에 올릴 때 그 사람을 @태그해 보세요</span>}
           </p>
           {rec.emotionTags.length > 0 && (
-            <ul className="tags" aria-label="감정 태그" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              {rec.emotionTags.map((t) => <li key={t} className="tag">#{t}</li>)}
-            </ul>
+            <p className="tag-line" aria-label="감정 태그">{rec.emotionTags.map((t) => `#${t}`).join('  ')}</p>
           )}
-          <span className="muted" style={{ fontSize: 13 }}>
+          {/* 행동: 주 행동은 작품 색을 입힌 버튼 하나, 나머지는 상자 없이 아이콘+글자 */}
+          <div className="result-actions">
+            <button type="button" className="share-main" onClick={() => void makeCard('share')} disabled={busy !== ''}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+              </svg>
+              {busy === 'share' ? '카드 만드는 중…' : '스토리에 공유'}
+            </button>
+            <div className="quiet-actions">
+              <button type="button" className="quiet" onClick={() => void makeCard('save')} disabled={busy !== ''}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+                {busy === 'save' ? '만드는 중…' : '이미지 저장'}
+              </button>
+              <button type="button" className="quiet" onClick={() => void copyLink()}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
+                링크 복사
+              </button>
+              <Link to="/" className="quiet">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4" /></svg>
+                다른 문장 쓰기
+              </Link>
+            </div>
+          </div>
+          <span className="source-line">
             출처: {MUSEUM[art.source] ?? ''}{art.isPublicDomain ? ' · 퍼블릭 도메인' : ''}
           </span>
-          <div className="btn-row">
-            <button type="button" className="btn secondary" onClick={() => void makeCard('save')} disabled={busy !== ''}>
-              {busy === 'save' ? '만드는 중…' : '이미지 저장'}
-            </button>
-            <button type="button" className="btn" onClick={() => void makeCard('share')} disabled={busy !== ''}>
-              {busy === 'share' ? '만드는 중…' : '스토리에 공유'}
-            </button>
-          </div>
-          <div className="action-links">
-            <button type="button" className="btn ghost small" onClick={() => void copyLink()}>링크 복사</button>
-            <Link to="/" className="btn ghost small">다른 문장 쓰기</Link>
-          </div>
         </div>
       </div>
       <ShareCard ref={cardRef} recommendation={rec} ambient={ambient.data} />
