@@ -4,6 +4,7 @@ import { theme } from '../styles/theme';
 import { CARD_HEIGHT, CARD_WIDTH } from '../services/share';
 import { baseURL } from '../services/http';
 import type { Ambient } from '../services/ambient';
+import { companionFor } from '../utils/companion';
 
 const SAFE = 250; // 인스타 스토리 위·아래 UI가 가리는 영역
 
@@ -63,7 +64,7 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           display: 'flex', flexDirection: 'column', padding: `${SAFE}px 72px ${SAFE}px`, boxSizing: 'border-box',
         }}
       >
-        <div style={{ height: 840, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ height: 730, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* 캔버스에 그리려면 CORS가 필요해서 서버가 대신 받아 준 이미지를 쓴다. 테두리 없이 그림자만. */}
           <img src={`${baseURL}/api/artworks/${art.id}/image`} crossOrigin="anonymous" alt=""
             style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', boxShadow: `0 36px 80px ${r.shadow}` }} />
@@ -78,9 +79,15 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
         <span style={{ marginTop: 28, width: 80, height: 3, background: r.accent }} />
 
         {/* 사용자가 쓴 문장은 공유 카드에 드러내지 않는다. 작품이 건네는 해석을 큰따옴표로 보여 준다. */}
-        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 38, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(4) }}>
+        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 36, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(3) }}>
           <span style={{ color: r.accent }}>“</span>{recommendation.interpretation}<span style={{ color: r.accent }}>”</span>
         </p>
+
+        {/* 스토리를 본 친구가 반응하도록: 지금 같이 있으면 좋은 사람 */}
+        <div style={{ marginTop: 36, padding: '22px 28px', borderRadius: 20, border: `2px solid ${r.accentSoft}`, background: 'rgba(18, 17, 16, 0.45)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: 2, color: r.accent }}>지금 같이 있으면 좋은 사람</span>
+          <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 600, lineHeight: 1.35, color: r.text }}>{companionFor(recommendation.emotionTags)}</span>
+        </div>
 
         <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 700, letterSpacing: 12, color: r.accent }}>ARTMO</span>
