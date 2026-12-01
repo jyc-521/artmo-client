@@ -77,10 +77,10 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
         </div>
         <span style={{ marginTop: 28, width: 80, height: 3, background: r.accent }} />
 
-        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 46, lineHeight: 1.5, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(2) }}>
-          <span style={{ color: r.accent }}>“</span>{recommendation.inputText}<span style={{ color: r.accent }}>”</span>
+        {/* 사용자가 쓴 문장은 공유 카드에 드러내지 않는다. 작품이 건네는 해석을 큰따옴표로 보여 준다. */}
+        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 38, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(4) }}>
+          <span style={{ color: r.accent }}>“</span>{recommendation.interpretation}<span style={{ color: r.accent }}>”</span>
         </p>
-        <p style={{ margin: '18px 0 0', fontSize: 28, lineHeight: 1.65, color: r.textMuted, ...clamp(2) }}>{recommendation.interpretation}</p>
 
         <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 700, letterSpacing: 12, color: r.accent }}>ARTMO</span>

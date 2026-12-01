@@ -103,13 +103,14 @@ export default function ResultPage() {
               </svg>
             </button>
           </div>
-          <p className="quote museum-quote"><span className="qmark">“</span>{rec.inputText}<span className="qmark">”</span></p>
+          {/* 해석을 큰따옴표로 크게. 사용자가 쓴 문장은 본인에게만 작게 보여 준다(링크로 본 사람에겐 숨김). */}
+          <p className="quote museum-quote"><span className="qmark">“</span>{rec.interpretation}<span className="qmark">”</span></p>
+          {rec.isMine && <p className="my-sentence"><span>내가 남긴 문장</span>{rec.inputText}</p>}
           {rec.emotionTags.length > 0 && (
             <ul className="tags" aria-label="감정 태그" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {rec.emotionTags.map((t) => <li key={t} className="tag">#{t}</li>)}
             </ul>
           )}
-          <p className="interpretation">{rec.interpretation}</p>
           <span className="muted" style={{ fontSize: 13 }}>
             출처: {MUSEUM[art.source] ?? ''}{art.isPublicDomain ? ' · 퍼블릭 도메인' : ''}
           </span>

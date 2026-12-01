@@ -153,8 +153,10 @@ const styles = css`
   .heart:hover svg { transform: scale(1.1); }
   .heart[aria-pressed='true'] svg { fill: ${r.accent}; }
   .heart:disabled { cursor: wait; opacity: 0.6; }
-  .quote.museum-quote { font-size: 26px; line-height: 1.5; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
-  @media (min-width: 900px) { .quote.museum-quote { font-size: 32px; } }
+  .quote.museum-quote { font-size: 21px; line-height: 1.65; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
+  @media (min-width: 900px) { .quote.museum-quote { font-size: 24px; } }
+  .my-sentence { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
+  .my-sentence span { display: block; font-size: 12px; letter-spacing: 2px; color: ${r.accent}; opacity: 0.8; margin-bottom: 2px; }
 
   .room-stage { position: relative; padding: 24px 0; }
   /* 천장 조명: 화면 맨 위에서 작품 쪽으로 떨어지는 빛. 화면 전체 층이라 가장자리가 생기지 않는다. */
