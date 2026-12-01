@@ -111,7 +111,6 @@ export default function ResultPage() {
             <span className="companion-label">지금 같이 있으면 좋은 사람</span>
             <span className="companion-dot" aria-hidden="true">·</span>
             <span className="companion-name">{companionFor(rec.emotionTags)}</span>
-            {rec.isMine && <span className="companion-tip">스토리에 올릴 때 그 사람을 @태그해 보세요</span>}
           </p>
           {rec.emotionTags.length > 0 && (
             <p className="tag-line" aria-label="감정 태그">{rec.emotionTags.map((t) => `#${t}`).join('  ')}</p>
