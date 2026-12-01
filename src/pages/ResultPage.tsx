@@ -118,17 +118,19 @@ export default function ResultPage() {
           )}
           {/* 행동: 주 행동은 작품 색을 입힌 버튼 하나, 나머지는 상자 없이 아이콘+글자 */}
           <div className="result-actions">
-            <button type="button" className="share-main" onClick={() => void makeCard('share')} disabled={busy !== ''}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-              </svg>
-              {busy === 'share' ? '카드 만드는 중…' : '스토리에 공유'}
-            </button>
-            <div className="quiet-actions">
-              <button type="button" className="quiet" onClick={() => void makeCard('save')} disabled={busy !== ''}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+            <div className="ivory-row">
+              <button type="button" className="ivory-btn soft" onClick={() => void makeCard('save')} disabled={busy !== ''}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
                 {busy === 'save' ? '만드는 중…' : '이미지 저장'}
               </button>
+              <button type="button" className="ivory-btn" onClick={() => void makeCard('share')} disabled={busy !== ''}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+                </svg>
+                {busy === 'share' ? '만드는 중…' : '스토리에 공유'}
+              </button>
+            </div>
+            <div className="quiet-actions">
               <button type="button" className="quiet" onClick={() => void copyLink()}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
                 링크 복사

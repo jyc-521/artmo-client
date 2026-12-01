@@ -162,15 +162,16 @@ const styles = css`
   .companion-tip { display: block; font-size: 12px; opacity: 0.7; }
   .tag-line { margin: 0; font-size: 14px; letter-spacing: 0.5px; color: ${r.accent}; opacity: 0.8; white-space: pre-wrap; }
   .source-line { font-size: 12px; color: ${r.textMuted}; opacity: 0.8; }
-  /* 주 행동: 작품의 평균 색(--tint)을 금빛과 섞어 입힌 버튼. 그림마다 색이 달라 배경 잔광과 어우러진다. */
+  /* 행동 버튼: 미색(아이보리) 단색. 공유는 채움, 저장은 은은한 반투명. 노란 테두리 없이. */
   .result-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
-  .share-main { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px;
-    border: 0; border-radius: 999px; cursor: pointer; font-size: 16px; font-weight: 600; letter-spacing: 0.3px; color: #FFF7E6;
-    background: linear-gradient(120deg, color-mix(in srgb, var(--tint, #6b5a3e) 75%, #000 25%), color-mix(in srgb, var(--tint, #6b5a3e) 45%, ${r.accent} 55%));
-    box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--tint, #6b5a3e) 70%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, filter 0.2s ease; }
-  .share-main:hover { filter: brightness(1.08); transform: translateY(-1px); }
-  .share-main:disabled { opacity: 0.6; cursor: wait; transform: none; }
+  .ivory-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ivory-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 6px;
+    cursor: pointer; font-size: 15px; font-weight: 700; color: ${r.bg}; background: ${r.text};
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); transition: background 0.2s ease, transform 0.2s ease; }
+  .ivory-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+  .ivory-btn.soft { color: ${r.text}; background: rgba(238, 231, 220, 0.10); box-shadow: none; }
+  .ivory-btn.soft:hover { background: rgba(238, 231, 220, 0.16); }
+  .ivory-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
   .quiet-actions { display: flex; justify-content: center; gap: 4px 22px; flex-wrap: wrap; }
   .quiet, body.room a.quiet { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; cursor: pointer; font-size: 14px; color: ${r.textMuted}; text-decoration: none; transition: color 0.2s ease; }
   .quiet:hover, body.room a.quiet:hover { color: ${r.text}; }
