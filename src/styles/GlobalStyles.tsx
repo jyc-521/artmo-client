@@ -164,16 +164,13 @@ const styles = css`
   /* 행동 버튼: 미색(아이보리) 단색. 공유는 채움, 저장은 은은한 반투명. 노란 테두리 없이. */
   .result-actions { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
   .ivory-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  /* 쨍한 단색 대신 위에서 빛을 받은 듯한 그라데이션 + 작품 색(--tint)을 아주 조금 섞어 주변 잔광과 어울리게 */
+  /* 반투명 유리 버튼: 그라데이션 없이 뒤의 잔광이 비쳐 주변 색과 자연스럽게 어울린다. */
   .ivory-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 16px; border: 0; border-radius: 6px;
-    cursor: pointer; font-size: 15px; font-weight: 700; color: #1E1B18;
-    background: linear-gradient(to bottom, color-mix(in srgb, #EFE8DD 88%, var(--tint, #8a7a60) 12%), color-mix(in srgb, #CFC4B3 80%, var(--tint, #8a7a60) 20%));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 30px -14px rgba(0, 0, 0, 0.85); transition: filter 0.2s ease, transform 0.2s ease; }
-  .ivory-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
-  .ivory-btn.soft { color: ${r.text};
-    background: linear-gradient(to bottom, color-mix(in srgb, rgba(238, 231, 220, 0.16) 80%, var(--tint, #8a7a60) 20%), rgba(238, 231, 220, 0.04));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); }
-  .ivory-btn.soft:hover { filter: brightness(1.15); }
+    cursor: pointer; font-size: 15px; font-weight: 700; color: #1E1B18; background: rgba(238, 231, 220, 0.82);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background 0.2s ease; }
+  .ivory-btn:hover { background: rgba(238, 231, 220, 0.92); }
+  .ivory-btn.soft { color: ${r.text}; background: rgba(238, 231, 220, 0.08); }
+  .ivory-btn.soft:hover { background: rgba(238, 231, 220, 0.14); }
   .ivory-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
   .quiet-actions { display: flex; justify-content: center; gap: 4px 22px; flex-wrap: wrap; }
   .quiet, body.room a.quiet { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; cursor: pointer; font-size: 14px; color: ${r.textMuted}; text-decoration: none; transition: color 0.2s ease; }
