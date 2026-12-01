@@ -64,7 +64,7 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           display: 'flex', flexDirection: 'column', padding: `${SAFE}px 72px ${SAFE}px`, boxSizing: 'border-box',
         }}
       >
-        <div style={{ height: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ height: 740, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* 캔버스에 그리려면 CORS가 필요해서 서버가 대신 받아 준 이미지를 쓴다. 테두리 없이 그림자만. */}
           <img src={`${baseURL}/api/artworks/${art.id}/image`} crossOrigin="anonymous" alt=""
             style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', boxShadow: `0 36px 80px ${r.shadow}` }} />
@@ -79,7 +79,7 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
         <span style={{ marginTop: 28, width: 80, height: 3, background: r.accent }} />
 
         {/* 사용자가 쓴 문장은 공유 카드에 드러내지 않는다. 작품이 건네는 해석을 큰따옴표로 보여 준다. */}
-        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 36, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(3) }}>
+        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 34, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(5) }}>
           <span style={{ color: r.accent }}>“</span>{recommendation.interpretation}<span style={{ color: r.accent }}>”</span>
         </p>
 
