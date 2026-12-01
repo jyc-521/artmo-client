@@ -107,11 +107,12 @@ export default function ResultPage() {
           {/* 해석을 큰따옴표로 크게. 사용자가 쓴 문장은 본인에게만 작게 보여 준다(링크로 본 사람에겐 숨김). */}
           <p className="quote museum-quote"><span className="qmark">“</span>{rec.interpretation}<span className="qmark">”</span></p>
           {rec.isMine && <p className="my-sentence"><span>내가 남긴 문장</span>{rec.inputText}</p>}
-          <div className="companion">
+          <p className="companion">
             <span className="companion-label">지금 같이 있으면 좋은 사람</span>
-            <strong className="companion-name">{companionFor(rec.emotionTags)}</strong>
-            {rec.isMine && <span className="companion-tip">스토리에 올릴 때 떠오르는 그 사람을 @태그해 보세요</span>}
-          </div>
+            <span className="companion-dot" aria-hidden="true">·</span>
+            <span className="companion-name">{companionFor(rec.emotionTags)}</span>
+            {rec.isMine && <span className="companion-tip">스토리에 올릴 때 그 사람을 @태그해 보세요</span>}
+          </p>
           {rec.emotionTags.length > 0 && (
             <ul className="tags" aria-label="감정 태그" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {rec.emotionTags.map((t) => <li key={t} className="tag">#{t}</li>)}

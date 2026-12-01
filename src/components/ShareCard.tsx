@@ -64,7 +64,7 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           display: 'flex', flexDirection: 'column', padding: `${SAFE}px 72px ${SAFE}px`, boxSizing: 'border-box',
         }}
       >
-        <div style={{ height: 730, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ height: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* 캔버스에 그리려면 CORS가 필요해서 서버가 대신 받아 준 이미지를 쓴다. 테두리 없이 그림자만. */}
           <img src={`${baseURL}/api/artworks/${art.id}/image`} crossOrigin="anonymous" alt=""
             style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', boxShadow: `0 36px 80px ${r.shadow}` }} />
@@ -83,11 +83,12 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           <span style={{ color: r.accent }}>“</span>{recommendation.interpretation}<span style={{ color: r.accent }}>”</span>
         </p>
 
-        {/* 스토리를 본 친구가 반응하도록: 지금 같이 있으면 좋은 사람 */}
-        <div style={{ marginTop: 36, padding: '22px 28px', borderRadius: 20, border: `2px solid ${r.accentSoft}`, background: 'rgba(18, 17, 16, 0.45)', display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={{ fontSize: 22, fontWeight: 600, letterSpacing: 2, color: r.accent }}>지금 같이 있으면 좋은 사람</span>
-          <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 600, lineHeight: 1.35, color: r.text }}>{companionFor(recommendation.emotionTags)}</span>
-        </div>
+        {/* 스토리를 본 친구가 반응하도록: 지금 같이 있으면 좋은 사람(해석보다 작고 흐리게) */}
+        <p style={{ margin: '26px 0 0', fontSize: 26, lineHeight: 1.5, color: r.textMuted, ...clamp(1) }}>
+          <span style={{ color: r.accent, opacity: 0.75 }}>지금 같이 있으면 좋은 사람</span>
+          <span style={{ margin: '0 14px', opacity: 0.5 }}>·</span>
+          <span style={{ color: r.text, opacity: 0.85 }}>{companionFor(recommendation.emotionTags)}</span>
+        </p>
 
         <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 700, letterSpacing: 12, color: r.accent }}>ARTMO</span>

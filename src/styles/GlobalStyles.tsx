@@ -155,10 +155,11 @@ const styles = css`
   .heart:disabled { cursor: wait; opacity: 0.6; }
   .quote.museum-quote { font-size: 21px; line-height: 1.65; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35); }
   @media (min-width: 900px) { .quote.museum-quote { font-size: 24px; } }
-  .companion { display: flex; flex-direction: column; gap: 4px; padding: 14px 18px; border: 1px solid ${r.accentSoft}; border-radius: 14px; background: rgba(242, 183, 64, 0.06); }
-  .companion-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: ${r.accent}; }
-  .companion-name { font-family: ${theme.font.serif}; font-size: 19px; font-weight: 600; line-height: 1.4; color: ${r.text}; }
-  .companion-tip { font-size: 13px; color: ${r.textMuted}; }
+  .companion { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
+  .companion-label { color: ${r.accent}; opacity: 0.75; }
+  .companion-dot { margin: 0 8px; opacity: 0.5; }
+  .companion-name { color: ${r.text}; opacity: 0.85; }
+  .companion-tip { display: block; font-size: 12px; opacity: 0.7; }
   .my-sentence { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
   .my-sentence span { display: block; font-size: 12px; letter-spacing: 2px; color: ${r.accent}; opacity: 0.8; margin-bottom: 2px; }
 
