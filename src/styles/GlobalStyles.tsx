@@ -110,20 +110,11 @@ const styles = css`
   body.room .bottomnav { background: ${r.surface}; border-top-color: ${r.line}; }
   body.room .bottomnav a { color: ${r.textMuted}; }
   body.room .bottomnav a.active { color: ${r.accent}; }
-  /* 어두운 전시실의 버튼: 노란 테두리 대신 벽처럼 어두운 면에 위쪽 빛·아래 그림자로 살짝 떠 보이게 */
-  body.room .btn { border: 1px solid rgba(255, 236, 200, 0.10); color: #F6D894;
-    background: linear-gradient(to bottom, rgba(242, 183, 64, 0.26), rgba(242, 183, 64, 0.10));
-    box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 12px 26px -14px rgba(0, 0, 0, 0.9);
-    transition: background 0.2s ease, box-shadow 0.2s ease; }
-  body.room .btn:hover { color: #FBE3AE; filter: none;
-    background: linear-gradient(to bottom, rgba(242, 183, 64, 0.34), rgba(242, 183, 64, 0.14));
-    box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 14px 30px -14px rgba(242, 183, 64, 0.35); }
-  body.room .btn.secondary { color: ${r.text};
-    background: linear-gradient(to bottom, rgba(255, 236, 200, 0.08), rgba(255, 236, 200, 0.02)); }
-  body.room .btn.secondary:hover { color: ${r.text};
-    background: linear-gradient(to bottom, rgba(255, 236, 200, 0.12), rgba(255, 236, 200, 0.04));
-    box-shadow: inset 0 1px 0 rgba(255, 236, 200, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.35), 0 14px 30px -14px rgba(0, 0, 0, 0.9); }
-  body.room .btn.ghost { background: transparent; border-color: transparent; box-shadow: none; color: ${r.textMuted}; }
+  body.room .btn { background: ${r.accent}; border-color: ${r.accent}; color: ${r.accentText}; }
+  body.room .btn:hover { color: ${r.accentText}; }
+  body.room .btn.secondary { background: transparent; color: ${r.accent}; }
+  body.room .btn.secondary:hover { background: ${r.surface}; color: ${r.accent}; }
+  body.room .btn.ghost { background: transparent; border-color: transparent; color: ${r.textMuted}; }
   body.room .btn.ghost:hover { color: ${r.text}; }
   body.room .tag { background: transparent; border-color: ${r.accentSoft}; color: ${r.accent}; }
   body.room .spinner { border-color: ${r.line}; border-top-color: ${r.accent}; }
