@@ -227,20 +227,10 @@ const styles = css`
   .rb-right { right: 0; width: 30%; top: 0; height: 74%; transform-origin: left center; transform: rotateY(-62deg); }
   .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
     background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
-  /* 모바일: 세로로 긴 화면에 맞춰 벽을 높게, 작품은 위아래로 쌓고, 입력창은 아래쪽에 */
   @media (max-width: 899px) {
-    .gate { justify-content: flex-end; padding-bottom: 110px; }
-    .room-bg { perspective: 360px; perspective-origin: 50% 30%; filter: blur(3px) saturate(0.9);
-      -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 78%); mask-image: linear-gradient(to bottom, #000 50%, transparent 78%); }
-    .rb-wall { flex-direction: column; justify-content: space-evenly; }
-    .rb-wall img { height: auto; width: auto; max-width: 78%; max-height: 40%; }
-    .rb-wall img:nth-child(3) { display: none; }
-    .rb-back { left: 27%; right: 27%; top: 10%; height: 46%; }
-    .rb-back img:nth-child(n+2) { display: none; }
-    .rb-back img { max-width: 88%; max-height: 70%; }
-    .rb-left, .rb-right { width: 27%; top: 0; height: 66%; }
-    .rb-left { transform: rotateY(58deg); }
-    .rb-right { transform: rotateY(-58deg); }
+    .room-bg { perspective: 420px; filter: blur(3px) saturate(0.9); }
+    .rb-back { left: 26%; right: 26%; top: 16%; height: 26%; }
+    .rb-left, .rb-right { width: 26%; height: 60%; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
