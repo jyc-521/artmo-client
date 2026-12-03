@@ -219,19 +219,24 @@ const styles = css`
   /* 뒤편 전시실(흐림): 원근으로 놓은 양옆 벽·안쪽 벽·바닥을 통째로 흐리게 해서 사진 배경처럼 */
   .room-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; perspective: 700px; perspective-origin: 50% 40%;
     filter: blur(4px) saturate(0.9); opacity: 0.55;
-    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); }
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.75) 72%, transparent 92%); mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.75) 72%, transparent 92%); }
   .rb-wall { position: absolute; display: flex; align-items: center; justify-content: space-evenly; transform-style: preserve-3d; }
   .rb-wall img { display: block; height: 46%; width: auto; max-width: 30%; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); }
   .rb-back { left: 30%; right: 30%; top: 20%; height: 34%; }
   .rb-left { left: 0; width: 30%; top: 0; height: 74%; transform-origin: right center; transform: rotateY(62deg); }
   .rb-right { right: 0; width: 30%; top: 0; height: 74%; transform-origin: left center; transform: rotateY(-62deg); }
+  .rb-barrier { position: absolute; left: 30%; width: 40%; top: 70%; height: 11%; }
   .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
     background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
   @media (max-width: 899px) {
     /* 같은 방을 PC 비율 그대로 넓게 그려 가운데만 보여 준다(좁은 화면에서 납작해지지 않게) */
     .room-bg { left: -30%; right: -30%; perspective: 560px; filter: blur(3px) saturate(0.9); }
-    .rb-left, .rb-right { top: 4%; height: 70%; }
-    .rb-back { top: 22%; height: 34%; }
+    /* 모바일: 정면 벽에 큰 그림 한 점, 그 앞에 차단봉 */
+    .rb-left, .rb-right { display: none; }
+    .rb-back { left: 12%; right: 12%; top: 8%; height: 46%; }
+    .rb-back img { height: 80%; max-width: 60%; }
+    .rb-back img:nth-child(n+2) { display: none; }
+    .rb-barrier { left: 27%; width: 46%; top: 67%; height: 8%; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }

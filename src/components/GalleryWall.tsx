@@ -29,6 +29,22 @@ export default function GalleryWall() {
         {[0, 1, 2].map((i) => <ArtworkImage key={i} artwork={pick(i + 2)} loading="eager" />)}
       </div>
       <div className="rb-floor" />
+      {/* 작품 앞 관람 차단봉: 황동 기둥 세 개와 늘어진 벨벳 줄 */}
+      <svg className="rb-barrier" viewBox="0 0 300 70" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="brass" x1="0" x2="1">
+            <stop offset="0" stopColor="#6b5129" /><stop offset="0.45" stopColor="#e2bf78" /><stop offset="1" stopColor="#5a431f" />
+          </linearGradient>
+        </defs>
+        <path d="M14 14 Q82 40 150 14 M150 14 Q218 40 286 14" fill="none" stroke="#7a1f26" strokeWidth="4.5" strokeLinecap="round" />
+        {[14, 150, 286].map((x) => (
+          <g key={x}>
+            <rect x={x - 2.5} y="12" width="5" height="50" fill="url(#brass)" />
+            <circle cx={x} cy="11" r="4.5" fill="url(#brass)" />
+            <ellipse cx={x} cy="63" rx="12" ry="3.5" fill="url(#brass)" />
+          </g>
+        ))}
+      </svg>
     </div>
   );
 }
