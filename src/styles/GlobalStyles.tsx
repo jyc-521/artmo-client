@@ -225,7 +225,10 @@ const styles = css`
   .rb-back { left: 30%; right: 30%; top: 20%; height: 34%; }
   .rb-left { left: 0; width: 30%; top: 0; height: 74%; transform-origin: right center; transform: rotateY(62deg); }
   .rb-right { right: 0; width: 30%; top: 0; height: 74%; transform-origin: left center; transform: rotateY(-62deg); }
-  .rb-barrier { position: absolute; left: 30%; width: 40%; top: 70%; height: 11%; }
+  /* 차단봉: 흐린 방보다 앞(관람자 쪽)이라 덜 흐리게, 입력창 아래 바닥에 */
+  .stanchions { position: absolute; z-index: 0; left: 50%; bottom: 7%; width: min(520px, 46%); height: auto; transform: translateX(-50%);
+    filter: blur(1.2px) brightness(0.85); opacity: 0.9; pointer-events: none; }
+  @media (max-width: 899px) { .stanchions { width: 74%; bottom: 17%; } }
   .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
     background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
   @media (max-width: 899px) {
@@ -236,7 +239,6 @@ const styles = css`
     .rb-back { left: 12%; right: 12%; top: 8%; height: 46%; }
     .rb-back img { height: 80%; max-width: 60%; }
     .rb-back img:nth-child(n+2) { display: none; }
-    .rb-barrier { left: 27%; width: 46%; top: 67%; height: 8%; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }

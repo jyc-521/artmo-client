@@ -6,6 +6,7 @@ import { recommendationService } from '../services/recommendationApi';
 import { useAuth } from '../contexts/AuthContext';
 import { messageOf, statusOf } from '../utils/errorMessage';
 import GalleryWall from '../components/GalleryWall';
+import Stanchions from '../components/Stanchions';
 
 const MIN = 5;
 const MAX = 200;
@@ -67,6 +68,7 @@ export default function HomePage() {
       {/* 어두운 전시실: 천장 조명 아래에서 문장을 남긴다. */}
       <div className="gate">
         <GalleryWall />
+        <Stanchions />
         <form className="gate-form" onSubmit={submit} noValidate>
           <div className="field">
             <label htmlFor="mood" className="gate-label">지금 기분을 한 문장으로 남겨 주세요</label>
