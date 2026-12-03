@@ -233,21 +233,6 @@ const styles = css`
     .rb-left, .rb-right { width: 26%; height: 60%; }
   }
 
-  /* 벽에 걸린 작품: 같은 높이로 한 줄, 천장 조명 아래. 움직임 없음. */
-  .wall { display: flex; justify-content: center; align-items: flex-end; gap: 16px; width: 100%; max-width: 1080px; height: 100px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
-  @media (min-width: 900px) { .wall { gap: 40px; height: 170px; padding: 0 32px; } }
-  .wall.placeholder { visibility: hidden; }
-  /* 각 작품은 줄 높이 안에서 비율대로, 줄 너비를 넘지 않게 줄어든다 */
-  .wall-item { position: relative; margin: 0; height: 100%; flex: 0 1 auto; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
-  .wall-item img { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.8); }
-  /* 모바일은 세 점만, 칸을 똑같이 나눠 화면 안에 */
-  @media (max-width: 899px) {
-    .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 12px; }
-    .wall-item { height: 100%; min-height: 0; }
-    .wall-item img { max-height: 100px; }
-    .wall-item:nth-child(n+4) { display: none; }
-  }
-
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
   .gate-form .gate-label { font-family: ${theme.font.serif}; font-size: 18px; font-weight: 600; line-height: 1.45; color: ${r.text}; text-align: center; }
   @media (min-width: 900px) { .gate-form .gate-label { font-size: 22px; } }
