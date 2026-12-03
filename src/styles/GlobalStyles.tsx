@@ -218,7 +218,7 @@ const styles = css`
 
   /* 뒤편 전시실(흐림): 원근으로 놓은 양옆 벽·안쪽 벽·바닥을 통째로 흐리게 해서 사진 배경처럼 */
   .room-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; perspective: 700px; perspective-origin: 50% 40%;
-    filter: blur(9px) saturate(0.85); opacity: 0.5;
+    filter: blur(4px) saturate(0.9); opacity: 0.55;
     -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); }
   .rb-wall { position: absolute; display: flex; align-items: center; justify-content: space-evenly; transform-style: preserve-3d; }
   .rb-wall img { display: block; height: 46%; width: auto; max-width: 30%; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); }
@@ -228,7 +228,7 @@ const styles = css`
   .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
     background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
   @media (max-width: 899px) {
-    .room-bg { perspective: 420px; filter: blur(7px) saturate(0.85); }
+    .room-bg { perspective: 420px; filter: blur(3px) saturate(0.9); }
     .rb-back { left: 26%; right: 26%; top: 16%; height: 26%; }
     .rb-left, .rb-right { width: 26%; height: 60%; }
   }
