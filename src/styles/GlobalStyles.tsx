@@ -228,9 +228,10 @@ const styles = css`
   .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
     background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
   @media (max-width: 899px) {
-    .room-bg { perspective: 420px; filter: blur(3px) saturate(0.9); }
-    .rb-back { left: 26%; right: 26%; top: 16%; height: 26%; }
-    .rb-left, .rb-right { width: 26%; height: 60%; }
+    /* 같은 방을 PC 비율 그대로 넓게 그려 가운데만 보여 준다(좁은 화면에서 납작해지지 않게) */
+    .room-bg { left: -30%; right: -30%; perspective: 560px; filter: blur(3px) saturate(0.9); }
+    .rb-left, .rb-right { top: 4%; height: 70%; }
+    .rb-back { top: 22%; height: 34%; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
