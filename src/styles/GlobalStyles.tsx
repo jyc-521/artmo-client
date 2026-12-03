@@ -208,12 +208,28 @@ const styles = css`
   @media (min-width: 900px) { .result-room .result-layout { align-items: center; min-height: calc(100vh - 160px); } }
 
   /* ── 입구(홈): 어두운 전시실 ── 천장 조명이 떨어지는 자리에서 문장을 쓴다. 결과 화면·스토리 카드와 같은 톤. */
-  .lobby { position: relative; flex: 1; display: flex; flex-direction: column; background: ${r.bg}; }
-  .gate { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; overflow: hidden; isolation: isolate;
-    min-height: max(560px, calc(100svh - 125px)); padding: 40px 0 96px; color: ${r.text};
-    background: radial-gradient(ellipse 45% 55% at 50% 0%, rgba(255, 228, 185, 0.14), transparent 75%),
-      radial-gradient(ellipse 40% 18% at 50% 100%, rgba(255, 220, 160, 0.07), transparent 70%), ${r.bg}; }
-  @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 48px 0; } }
+  .lobby { position: relative; flex: 1; display: flex; flex-direction: column; background: #1F1B17; }
+  body.room:has(.lobby), body.room:has(.lobby) .header { background: #1F1B17; }
+  .gate { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; overflow: hidden; isolation: isolate;
+    min-height: max(560px, calc(100svh - 125px)); padding: 36px 0 96px; color: ${r.text};
+    background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 228, 185, 0.26), transparent 78%),
+      radial-gradient(ellipse 55% 25% at 50% 100%, rgba(255, 220, 160, 0.12), transparent 70%), #1F1B17; }
+  @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 48px 0; gap: 56px; } }
+
+  /* 벽에 걸린 작품: 같은 높이로 한 줄, 천장 조명 아래. 움직임 없음. */
+  .wall { display: flex; justify-content: center; align-items: flex-end; gap: 16px; width: 100%; max-width: 1080px; height: 100px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
+  @media (min-width: 900px) { .wall { gap: 40px; height: 170px; padding: 0 32px; } }
+  .wall.placeholder { visibility: hidden; }
+  /* 각 작품은 줄 높이 안에서 비율대로, 줄 너비를 넘지 않게 줄어든다 */
+  .wall-item { position: relative; margin: 0; height: 100%; flex: 0 1 auto; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .wall-item img { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: 0 14px 26px -10px rgba(0, 0, 0, 0.8); }
+  /* 모바일은 세 점만, 칸을 똑같이 나눠 화면 안에 */
+  @media (max-width: 899px) {
+    .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 12px; }
+    .wall-item { height: 100%; min-height: 0; }
+    .wall-item img { max-height: 100px; }
+    .wall-item:nth-child(n+4) { display: none; }
+  }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
   .gate-form .gate-label { font-family: ${theme.font.serif}; font-size: 18px; font-weight: 600; line-height: 1.45; color: ${r.text}; text-align: center; }
