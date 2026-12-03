@@ -232,9 +232,6 @@ const styles = css`
     .room-bg { left: -30%; right: -30%; perspective: 560px; filter: blur(3px) saturate(0.9); }
     .rb-left, .rb-right { top: 4%; height: 70%; }
     .rb-back { top: 22%; height: 34%; }
-    /* 그림 수를 줄이고 크게 */
-    .rb-wall img { height: 62%; max-width: 46%; }
-    .rb-wall img:nth-child(3) { display: none; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
