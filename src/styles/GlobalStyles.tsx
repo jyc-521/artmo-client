@@ -216,6 +216,23 @@ const styles = css`
       radial-gradient(ellipse 55% 25% at 50% 100%, rgba(255, 220, 160, 0.12), transparent 70%), #1F1B17; }
   @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 48px 0; gap: 56px; } }
 
+  /* 뒤편 전시실(흐림): 원근으로 놓은 양옆 벽·안쪽 벽·바닥을 통째로 흐리게 해서 사진 배경처럼 */
+  .room-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; perspective: 700px; perspective-origin: 50% 40%;
+    filter: blur(9px) saturate(0.85); opacity: 0.5;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); mask-image: linear-gradient(to bottom, #000 45%, transparent 82%); }
+  .rb-wall { position: absolute; display: flex; align-items: center; justify-content: space-evenly; transform-style: preserve-3d; }
+  .rb-wall img { display: block; height: 46%; width: auto; max-width: 30%; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); }
+  .rb-back { left: 30%; right: 30%; top: 20%; height: 34%; }
+  .rb-left { left: 0; width: 30%; top: 0; height: 74%; transform-origin: right center; transform: rotateY(62deg); }
+  .rb-right { right: 0; width: 30%; top: 0; height: 74%; transform-origin: left center; transform: rotateY(-62deg); }
+  .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+    background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
+  @media (max-width: 899px) {
+    .room-bg { perspective: 420px; filter: blur(7px) saturate(0.85); }
+    .rb-back { left: 26%; right: 26%; top: 16%; height: 26%; }
+    .rb-left, .rb-right { width: 26%; height: 60%; }
+  }
+
   /* 벽에 걸린 작품: 같은 높이로 한 줄, 천장 조명 아래. 움직임 없음. */
   .wall { display: flex; justify-content: center; align-items: flex-end; gap: 16px; width: 100%; max-width: 1080px; height: 100px; margin: 0 auto; padding: 0 16px; box-sizing: border-box; }
   @media (min-width: 900px) { .wall { gap: 40px; height: 170px; padding: 0 32px; } }
