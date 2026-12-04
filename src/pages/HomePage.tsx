@@ -7,7 +7,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { messageOf, statusOf } from '../utils/errorMessage';
 
 const MIN = 5;
-const MAX = 200;
+const MAX = 100;
 
 export default function HomePage() {
   const [sentence, setSentence] = useState('');
@@ -72,7 +72,7 @@ export default function HomePage() {
               id="mood"
               className="gate-input"
               rows={1}
-              maxLength={MAX + 20}
+              maxLength={MAX}
               value={sentence}
               onChange={(e) => {
                 setSentence(e.target.value);
