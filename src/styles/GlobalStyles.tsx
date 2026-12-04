@@ -212,12 +212,12 @@ const styles = css`
   body.room:has(.lobby), body.room:has(.lobby) .header { background: #1F1B17; }
   .gate { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; overflow: hidden; isolation: isolate;
     min-height: max(560px, calc(100svh - 125px)); padding: 36px 0 96px; color: ${r.text};
-    background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(20, 17, 14, 0) 30%, rgba(20, 17, 14, 0) 70%, rgba(20, 17, 14, 0.55)),
-      url(/home-bg.jpg) center top / cover no-repeat, #1F1B17; }
-  @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 48px 0; gap: 56px; } }
+    background: url(/home-bg.webp) center / cover no-repeat, #1F1B17; }
+  @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 0 0 15svh; gap: 56px; } }
+  /* 모바일: 세로 배경(위에 그림 세 점, 아래 웨인스코팅). 입력창은 그림 아래 빈 벽에 */
   @media (max-width: 899px) {
-    .gate { background: linear-gradient(to bottom, rgba(20, 17, 14, 0.1), rgba(20, 17, 14, 0) 40%, rgba(20, 17, 14, 0.6)),
-      url(/home-bg-m.jpg) center top / cover no-repeat, #1F1B17; }
+    .gate { justify-content: flex-start; padding-top: 37svh;
+      background: url(/home-bg-m.webp) center top / cover no-repeat, #1F1B17; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
