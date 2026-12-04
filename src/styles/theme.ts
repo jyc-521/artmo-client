@@ -25,6 +25,9 @@ export const theme = {
     glow: 'rgba(255, 236, 200, 0.10)',
     spot: 'rgba(255, 238, 205, 0.16)', // 천장 조명
     shadow: 'rgba(0, 0, 0, 0.6)',
+    wall: '#1F1B17', // 홈 전시실 벽 색. 갤러리·마이·협찬 바탕
+    panel: 'rgba(238, 231, 220, 0.04)',
+    panelLine: 'rgba(238, 231, 220, 0.12)',
   },
   font: {
     serif: '"Noto Serif KR", "Nanum Myeongjo", Georgia, serif',

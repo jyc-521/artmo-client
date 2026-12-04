@@ -246,6 +246,67 @@ const styles = css`
     body::after { transition: none; }
   }
 
+  /* ── 전시관(갤러리·마이·협찬): 홈과 같은 벽 색, 위쪽에 전시실 사진을 어둡게 깔고 제목 ── */
+  body.room:has(.hall), body.room:has(.hall) .header { background: ${r.wall}; }
+  .hall { position: relative; isolation: isolate; color: ${r.text}; padding-top: 0; }
+  .hall::before { content: ''; position: absolute; z-index: -1; top: 0; left: 50%; width: 100vw; transform: translateX(-50%); height: 300px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(31, 27, 23, 0.35), rgba(31, 27, 23, 0.8) 60%, ${r.wall}), url(/home-bg-m.webp) center 18% / cover no-repeat; }
+  @media (min-width: 900px) { .hall::before { height: 380px;
+    background: linear-gradient(to bottom, rgba(31, 27, 23, 0.3), rgba(31, 27, 23, 0.78) 62%, ${r.wall}), url(/home-bg.webp) center 30% / cover no-repeat; } }
+  .hall-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 64px 0 28px; margin-bottom: 8px; }
+  @media (min-width: 900px) { .hall-head { padding: 104px 0 36px; } }
+  .hall-head-text { display: flex; flex-direction: column; gap: 10px; }
+  .hall-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 3px; color: ${r.accent}; }
+  .hall-eyebrow::before { content: ''; width: 28px; height: 1px; background: ${r.accent}; }
+  .hall-title { margin: 0; font-family: ${theme.font.serif}; font-size: 28px; font-weight: 700; line-height: 1.3; color: ${r.text}; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); }
+  @media (min-width: 900px) { .hall-title { font-size: 36px; } }
+  .hall-desc { margin: 0; font-size: 15px; color: ${r.textMuted}; }
+
+  /* 탭: 밑줄형, 선택은 황동색 */
+  .hall .tabs, .hall-tabs { display: flex; gap: 28px; border-bottom: 1px solid ${r.panelLine}; margin-bottom: 20px; overflow-x: auto; }
+  .hall .tab { flex-shrink: 0; min-height: 46px; padding: 0 2px; color: ${r.textMuted}; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .hall .tab:hover { color: ${r.text}; }
+  .hall .tab[aria-selected='true'] { color: ${r.accent}; border-color: ${r.accent}; font-weight: 700; }
+  /* 감정 태그 칩: 테두리만, 선택은 황동 테두리·글자 */
+  .hall .chip { background: transparent; border-color: ${r.panelLine}; color: ${r.textMuted}; }
+  .hall .chip:hover { color: ${r.text}; border-color: ${r.accentSoft}; }
+  .hall .chip[aria-pressed='true'] { background: rgba(242, 183, 64, 0.1); border-color: ${r.accent}; color: ${r.accent}; font-weight: 600; }
+
+  /* 작품 타일: 벽에 걸린 그림처럼 테두리 없이 그림자, 아래 작은 설명판 */
+  .hall .grid { gap: 36px 16px; }
+  @media (min-width: 900px) { .hall .grid { gap: 52px 32px; } }
+  .hall .tile { color: ${r.text}; gap: 10px; }
+  .hall .tile-img { border-radius: 0; background: ${r.surface}; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 16px 34px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .hall .tile:hover .tile-img { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 46px rgba(0, 0, 0, 0.6), 0 -18px 60px -20px rgba(255, 226, 170, 0.25); }
+  .hall .tile-title { margin-top: 6px; color: ${r.text}; }
+  .hall .tile:hover .tile-title { color: ${r.accent}; }
+  .hall .tile-artist { color: ${r.textMuted}; }
+
+  /* 카드·목록 */
+  .hall .card { background: ${r.panel}; border-color: ${r.panelLine}; color: ${r.text}; }
+  .record { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: center; padding: 14px 18px 14px 14px; text-decoration: none; color: ${r.text};
+    background: ${r.panel}; border: 1px solid ${r.panelLine}; border-radius: ${theme.radius.md}; transition: border-color 0.2s ease, background 0.2s ease; }
+  body.room .record { color: ${r.text}; }
+  .record:hover { border-color: ${r.accentSoft}; background: rgba(238, 231, 220, 0.06); }
+  .record-img { width: 64px; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); }
+  .record-text { font-family: ${theme.font.serif}; font-weight: 600; line-height: 1.5; }
+  .record-meta { font-size: 13px; color: ${r.textMuted}; }
+  .hall .status { background: transparent; border: 1px solid ${r.panelLine}; color: ${r.textMuted}; padding: 3px 12px; }
+  .hall .status.approved { border-color: ${r.accent}; color: ${r.accent}; }
+  .hall .status.rejected { color: #E0A59C; border-color: rgba(224, 165, 156, 0.4); }
+
+  /* 입력 폼(협찬·내 정보) */
+  .hall .field label { color: ${r.textMuted}; }
+  .hall .input, .hall .textarea { background: rgba(0, 0, 0, 0.22); border-color: ${r.panelLine}; color: ${r.text}; }
+  .hall .input::placeholder, .hall .textarea::placeholder { color: ${r.textMuted}; opacity: 0.6; }
+  .hall .input:focus, .hall .textarea:focus { border-color: ${r.accent}; box-shadow: 0 0 0 3px rgba(242, 183, 64, 0.15); }
+  .hall .field-error { color: #F0A49A; }
+  .hall .notice { background: ${r.panel}; border: 1px solid ${r.panelLine}; color: ${r.text}; }
+  .hall input[type='checkbox'] { accent-color: ${r.accent}; }
+  .hall-form { max-width: 560px; }
+  .hall .btn.danger { background: #9B2C2C; border-color: #9B2C2C; color: #fff; }
+  .hall .btn:disabled { background: transparent; border-color: ${r.panelLine}; color: ${r.textMuted}; opacity: 1; }
+
   .spinner { width: 28px; height: 28px; border: 3px solid ${c.line}; border-top-color: ${c.accent}; border-radius: 50%; animation: spin 0.9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }

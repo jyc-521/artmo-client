@@ -11,6 +11,8 @@ import ArtworkTile from '../components/ArtworkTile';
 import ArtworkImage from '../components/ArtworkImage';
 import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
+import HallHeader from '../components/HallHeader';
+import { useRoom } from '../hooks/useRoom';
 
 const TABS = [
   { key: 'history', label: '추천 기록' },
@@ -25,15 +27,14 @@ export default function MyPage() {
   const [params, setParams] = useSearchParams();
   const tab = (TABS.find((t) => t.key === params.get('tab'))?.key ?? 'history') as Tab;
   const { user } = useAuth();
+  useRoom();
   return (
-    <section className="page wide stack">
-      <div className="row-between">
-        <h1 className="h1" style={{ fontSize: 28 }}>{user?.name}님의 ARTMO</h1>
-        <Link to="/" className="btn small">새 기분 쓰기</Link>
-      </div>
-      <div className="chips" role="tablist" aria-label="마이페이지 메뉴">
+    <section className="page wide hall stack">
+      <HallHeader eyebrow="MY ROOM" title={`${user?.name ?? ''}님의 ARTMO`}
+        action={<Link to="/" className="btn small">새 기분 쓰기</Link>} />
+      <div className="hall-tabs" role="tablist" aria-label="마이페이지 메뉴">
         {TABS.map((t) => (
-          <button key={t.key} type="button" role="tab" className="chip" aria-pressed={tab === t.key} aria-selected={tab === t.key}
+          <button key={t.key} type="button" role="tab" className="tab" aria-selected={tab === t.key}
             onClick={() => setParams({ tab: t.key }, { replace: true })}>{t.label}</button>
         ))}
       </div>
@@ -54,11 +55,11 @@ function History() {
     <ul className="list">
       {q.data.map((r) => r.artwork && (
         <li key={r.id}>
-          <Link to={`/result/${r.id}`} className="card" style={{ display: 'grid', gridTemplateColumns: '72px 1fr', gap: 16, textDecoration: 'none', color: 'inherit', alignItems: 'center' }}>
-            <ArtworkImage artwork={r.artwork} className="tile-img" />
+          <Link to={`/result/${r.id}`} className="record">
+            <ArtworkImage artwork={r.artwork} className="record-img" />
             <span className="stack tight">
-              <span className="serif" style={{ fontWeight: 600 }}>“{r.inputText}”</span>
-              <span className="muted" style={{ fontSize: 13 }}>{r.artwork.title} · {new Date(r.createdAt).toLocaleDateString('ko-KR')}</span>
+              <span className="record-text">“{r.inputText}”</span>
+              <span className="record-meta">{r.artwork.title} · {r.artwork.artist} · {new Date(r.createdAt).toLocaleDateString('ko-KR')}</span>
             </span>
           </Link>
         </li>
@@ -87,7 +88,7 @@ function MySponsorships() {
           {q.data.map((s) => (
             <li key={s.id} className="card row-between">
               <span><strong className="serif">{s.title}</strong> <span className="muted">· {s.artistName}</span></span>
-              <span className="status">{STATUS[s.status]}</span>
+              <span className={`status ${s.status}`}>{STATUS[s.status]}</span>
             </li>
           ))}
         </ul>

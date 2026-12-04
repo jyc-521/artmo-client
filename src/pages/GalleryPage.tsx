@@ -4,10 +4,13 @@ import { artworkService } from '../services/artworkApi';
 import ArtworkTile from '../components/ArtworkTile';
 import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
+import HallHeader from '../components/HallHeader';
+import { useRoom } from '../hooks/useRoom';
 
 const PAGE = 24;
 
 export default function GalleryPage() {
+  useRoom();
   const [params, setParams] = useSearchParams();
   const view = params.get('view') === 'popular' ? 'popular' : 'all';
   const tag = params.get('tag') ?? '';
@@ -26,8 +29,8 @@ export default function GalleryPage() {
   const active = view === 'all' ? all : popular;
 
   return (
-    <section className="page wide">
-      <h1 className="sr-only">작품 갤러리</h1>
+    <section className="page wide hall">
+      <HallHeader eyebrow="GALLERY" title="작품 갤러리" desc="ARTMO 전시실에 걸린 퍼블릭 도메인 명화들이에요." />
       <div className="tabs" role="tablist" aria-label="갤러리 보기">
         <button type="button" role="tab" className="tab" aria-selected={view === 'all'} onClick={() => set({ view: 'all' })}>전체 작품</button>
         <button type="button" role="tab" className="tab" aria-selected={view === 'popular'} onClick={() => set({ view: 'popular' })}>인기 작품</button>

@@ -4,8 +4,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { sponsorshipService, type SponsorshipInput } from '../services/sponsorshipApi';
 import { messageOf } from '../utils/errorMessage';
+import HallHeader from '../components/HallHeader';
+import { useRoom } from '../hooks/useRoom';
 
 export default function SponsorPage() {
+  useRoom();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { register, handleSubmit, watch, formState: { errors } } = useForm<SponsorshipInput>({
@@ -23,10 +26,9 @@ export default function SponsorPage() {
   });
 
   return (
-    <section className="page" style={{ maxWidth: 560 }}>
-      <form className="stack" onSubmit={handleSubmit((v) => create.mutate(v))} noValidate>
-        <h1 className="h1" style={{ fontSize: 28 }}>작품 협찬 신청</h1>
-        <p className="muted" style={{ margin: 0 }}>승인되면 작품이 갤러리와 추천 후보에 올라가요.</p>
+    <section className="page wide hall">
+      <HallHeader eyebrow="SPONSOR" title="작품 협찬 신청" desc="승인되면 작품이 갤러리와 추천 후보에 올라가요." />
+      <form className="stack hall-form" onSubmit={handleSubmit((v) => create.mutate(v))} noValidate>
         <div className="field">
           <label htmlFor="s-image">작품 이미지 주소 (https)</label>
           <input id="s-image" className="input" inputMode="url" placeholder="https://"
