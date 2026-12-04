@@ -212,33 +212,12 @@ const styles = css`
   body.room:has(.lobby), body.room:has(.lobby) .header { background: #1F1B17; }
   .gate { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; overflow: hidden; isolation: isolate;
     min-height: max(560px, calc(100svh - 125px)); padding: 36px 0 96px; color: ${r.text};
-    background: radial-gradient(ellipse 60% 70% at 50% 0%, rgba(255, 228, 185, 0.26), transparent 78%),
-      radial-gradient(ellipse 55% 25% at 50% 100%, rgba(255, 220, 160, 0.12), transparent 70%), #1F1B17; }
+    background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(20, 17, 14, 0) 30%, rgba(20, 17, 14, 0) 70%, rgba(20, 17, 14, 0.55)),
+      url(/home-bg.jpg) center top / cover no-repeat, #1F1B17; }
   @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 48px 0; gap: 56px; } }
-
-  /* 뒤편 전시실(흐림): 원근으로 놓은 양옆 벽·안쪽 벽·바닥을 통째로 흐리게 해서 사진 배경처럼 */
-  .room-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; perspective: 700px; perspective-origin: 50% 40%;
-    filter: blur(4px) saturate(0.9); opacity: 0.55;
-    -webkit-mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.75) 72%, transparent 92%); mask-image: linear-gradient(to bottom, #000 45%, rgba(0, 0, 0, 0.75) 72%, transparent 92%); }
-  .rb-wall { position: absolute; display: flex; align-items: center; justify-content: space-evenly; transform-style: preserve-3d; }
-  .rb-wall img { display: block; height: 46%; width: auto; max-width: 30%; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6); }
-  .rb-back { left: 30%; right: 30%; top: 20%; height: 34%; }
-  .rb-left { left: 0; width: 30%; top: 0; height: 74%; transform-origin: right center; transform: rotateY(62deg); }
-  .rb-right { right: 0; width: 30%; top: 0; height: 74%; transform-origin: left center; transform: rotateY(-62deg); }
-  /* 차단봉: 흐린 방보다 앞(관람자 쪽)이라 덜 흐리게, 입력창 아래 바닥에 */
-  .stanchions { position: absolute; z-index: 0; left: 50%; bottom: 7%; width: min(520px, 46%); height: auto; transform: translateX(-50%);
-    filter: blur(1.2px) brightness(0.85); opacity: 0.9; pointer-events: none; }
-  @media (max-width: 899px) { .stanchions { width: 74%; bottom: 17%; } }
-  .rb-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
-    background: radial-gradient(ellipse 40% 60% at 50% 0%, rgba(255, 220, 160, 0.18), transparent 70%), linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.35)); }
   @media (max-width: 899px) {
-    /* 같은 방을 PC 비율 그대로 넓게 그려 가운데만 보여 준다(좁은 화면에서 납작해지지 않게) */
-    .room-bg { left: -30%; right: -30%; perspective: 560px; filter: blur(3px) saturate(0.9); }
-    /* 모바일: 정면 벽에 큰 그림 한 점, 그 앞에 차단봉 */
-    .rb-left, .rb-right { display: none; }
-    .rb-back { left: 12%; right: 12%; top: 8%; height: 46%; }
-    .rb-back img { height: 80%; max-width: 60%; }
-    .rb-back img:nth-child(n+2) { display: none; }
+    .gate { background: linear-gradient(to bottom, rgba(20, 17, 14, 0.1), rgba(20, 17, 14, 0) 40%, rgba(20, 17, 14, 0.6)),
+      url(/home-bg-m.jpg) center top / cover no-repeat, #1F1B17; }
   }
 
   .gate-form { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 24px; }
