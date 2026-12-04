@@ -262,6 +262,14 @@ const styles = css`
   @media (min-width: 900px) { .hall-title { font-size: 36px; } }
   .hall-desc { margin: 0; font-size: 15px; color: ${r.textMuted}; }
 
+  /* 넓은 화면에서는 전시관을 넓게 쓴다: 본문·머리글 모두 최대 1440px, 여백은 화면에 비례 */
+  @media (min-width: 900px) {
+    .page.wide.hall { max-width: 1440px; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
+    body.room:has(.hall) .header-inner { max-width: 1440px; padding-left: clamp(24px, 4vw, 64px); padding-right: clamp(24px, 4vw, 64px); }
+    .hall .grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .hall .list:has(.record) { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+    .hall .list .record { height: 100%; }
+  }
   /* 탭: 밑줄형, 선택은 황동색 */
   .hall .tabs, .hall-tabs { display: flex; gap: 28px; border-bottom: 1px solid ${r.panelLine}; margin-bottom: 20px; overflow-x: auto; }
   .hall .tab { flex-shrink: 0; min-height: 46px; padding: 0 2px; color: ${r.textMuted}; border-bottom: 2px solid transparent; white-space: nowrap; }
