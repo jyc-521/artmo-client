@@ -225,8 +225,8 @@ const styles = css`
   @media (min-width: 900px) { .gate-form .gate-label { font-size: 22px; } }
   .gate-input { width: 100%; margin-top: 6px; border: 0; border-bottom: 1px solid rgba(238, 231, 220, 0.4); background: transparent; color: ${r.text};
     padding: 6px 2px; font-family: ${theme.font.serif}; font-size: 17px; line-height: 1.6; resize: none; text-align: center; }
-  .gate-input { min-height: calc(1.6em * 2 + 12px); field-sizing: content; max-height: calc(1.6em * 4 + 12px); }
-  @media (min-width: 900px) { .gate-input { font-size: 19px; min-height: calc(1.6em + 12px); } }
+  .gate-input { min-height: calc(1.6em + 12px); field-sizing: content; max-height: calc(1.6em * 4 + 12px); }
+  @media (min-width: 900px) { .gate-input { font-size: 19px; } }
   .gate-input:focus { outline: none; border-bottom-color: ${r.accent}; }
   .gate-input::placeholder { color: ${r.textMuted}; opacity: 0.75; }
   .gate-form .field-help { color: ${r.textMuted}; }
