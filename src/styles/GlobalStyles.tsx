@@ -324,6 +324,7 @@ const styles = css`
     font-size: 17px; font-weight: 600; letter-spacing: 0.2px; color: ${r.text}; text-decoration: none; transition: color 0.2s ease; }
   .detail-link span[aria-hidden] { color: ${r.accent}; transition: transform 0.25s ease; }
   .detail-link:hover { color: ${r.accent}; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 15px; color: #FFFFFF; }
   .title-row { display: flex; align-items: center; gap: 4px; }
   .title-row .heart { width: 44px; height: 44px; margin-right: -10px; }
   .detail-link:hover span[aria-hidden] { transform: translateX(6px); }

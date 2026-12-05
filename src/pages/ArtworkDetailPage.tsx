@@ -58,6 +58,9 @@ export default function ArtworkDetailPage() {
             </section>
           )}
           {MUSEUM[art.source] && <p className="museum-name">{MUSEUM[art.source]}</p>}
+          {art.emotionTags.length > 0 && (
+            <p className="detail-tags" aria-label="감정 태그">{art.emotionTags.map((t) => <span key={t}>#{t}</span>)}</p>
+          )}
           {art.source !== 'sponsor' && art.sourceUrl && (
             <a className="detail-link" href={art.sourceUrl} target="_blank" rel="noopener noreferrer">
               작품 상세 정보보기 <span aria-hidden="true">→</span><span className="sr-only">(새 창)</span>
