@@ -347,6 +347,31 @@ const styles = css`
   .glass-foot { margin: 8px 0 0; text-align: center; font-size: 15px; color: ${r.textMuted}; }
   .hall .glass-foot a:not(.btn) { margin-left: 6px; color: ${r.text}; font-weight: 600; text-decoration: none; }
 
+
+  /* 협찬 심사: 로그인과 같은 반투명 블러 판 */
+  .glass-seg { display: inline-flex; align-self: flex-start; gap: 4px; padding: 5px; border-radius: 14px; border: 1px solid rgba(238, 231, 220, 0.16);
+    background: rgba(34, 30, 25, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .glass-seg button { min-height: 40px; padding: 0 20px; border: 0; border-radius: 10px; background: transparent; color: ${r.textMuted}; font-size: 15px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+  .glass-seg button:hover { color: ${r.text}; }
+  .glass-seg button[aria-pressed='true'] { background: #E9E1D4; color: #1F1B17; font-weight: 600; }
+  .glass-card { border-radius: 20px; border: 1px solid rgba(238, 231, 220, 0.16); background: rgba(34, 30, 25, 0.5);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+  .glass-card.review { display: grid; grid-template-columns: minmax(96px, 160px) 1fr; gap: 24px; padding: 20px; }
+  @media (max-width: 599px) { .glass-card.review { grid-template-columns: 88px 1fr; gap: 16px; padding: 16px; } .review-actions .glass-btn { min-width: 0; flex: 1; } }
+  .review-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: rgba(255, 255, 255, 0.04); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+  .review-title { font-family: ${theme.font.serif}; font-size: 20px; color: ${r.text}; }
+  .review-desc { margin: 4px 0 0; color: ${r.text}; line-height: 1.6; }
+  .review-meta { font-size: 13px; color: ${r.textMuted}; }
+  .review-actions { display: flex; gap: 10px; margin-top: 12px; }
+  .glass-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 96px; padding: 0 22px; border-radius: 12px;
+    border: 0; background: #E9E1D4; color: #1F1B17; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s ease; }
+  .glass-btn:hover { background: #F3ECE1; }
+  .glass-btn.ghost { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(238, 231, 220, 0.18); color: ${r.text}; font-weight: 500; }
+  .glass-btn.ghost:hover { background: rgba(255, 255, 255, 0.07); }
+  .hall a.glass-btn { color: ${r.text}; }
+  .glass-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .review-badge { align-self: flex-start; margin-top: 12px; padding: 6px 14px; border-radius: 10px; font-size: 13px; border: 1px solid rgba(238, 231, 220, 0.18); color: ${r.textMuted}; }
+  .review-badge.approved { color: #E9E1D4; background: rgba(233, 225, 212, 0.1); }
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
   .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }

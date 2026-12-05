@@ -31,27 +31,29 @@ export default function AdminSponsorshipsPage() {
 
   return (
     <section className="page wide hall stack">
-      <HallHeader eyebrow="ADMIN" title="협찬 심사" action={<Link to="/admin" className="btn small secondary">관리자 홈</Link>} />
-      <div className="chips" role="group" aria-label="상태">
-        {FILTERS.map((f) => <button key={f.key} type="button" className="chip" aria-pressed={status === f.key} onClick={() => setStatus(f.key)}>{f.label}</button>)}
+      <HallHeader title="협찬 심사" action={<Link to="/admin" className="glass-btn ghost plain">관리자 홈</Link>} />
+      <div className="glass-seg" role="group" aria-label="상태">
+        {FILTERS.map((f) => <button key={f.key} type="button" aria-pressed={status === f.key} onClick={() => setStatus(f.key)}>{f.label}</button>)}
       </div>
       {q.isPending ? <Loading /> : q.isError ? <p role="alert">{messageOf(q.error)}</p> : q.data.length === 0 ? (
         <p className="muted">해당하는 신청이 없어요.</p>
       ) : (
         <ul className="list">
           {q.data.map((s) => (
-            <li key={s.id} className="card" style={{ display: 'grid', gridTemplateColumns: 'minmax(96px, 160px) 1fr', gap: 20 }}>
-              <ArtworkImage artwork={{ imageUrl: s.imageUrl, title: s.title, artist: s.artistName }} className="tile-img" />
+            <li key={s.id} className="glass-card review">
+              <ArtworkImage artwork={{ imageUrl: s.imageUrl, title: s.title, artist: s.artistName }} className="review-img" />
               <div className="stack tight">
-                <strong className="serif" style={{ fontSize: 18 }}>{s.title}</strong>
+                <strong className="review-title">{s.title}</strong>
                 <span className="muted">{s.artistName} · {new Date(s.createdAt).toLocaleDateString('ko-KR')}</span>
-                {s.description && <p style={{ margin: 0 }}>{s.description}</p>}
-                <span style={{ fontSize: 13 }}>굿즈 동의: {s.goodsConsent ? '예' : '아니오'}</span>
-                {s.status === 'pending' && (
-                  <div className="btn-row" style={{ marginTop: 8, maxWidth: 320 }}>
-                    <button type="button" className="btn secondary small" onClick={() => reject.mutate(s.id)} disabled={reject.isPending || approve.isPending}>거절</button>
-                    <button type="button" className="btn small" onClick={() => approve.mutate(s.id)} disabled={reject.isPending || approve.isPending}>승인</button>
+                {s.description && <p className="review-desc">{s.description}</p>}
+                <span className="review-meta">굿즈 동의 · {s.goodsConsent ? '예' : '아니오'}</span>
+                {s.status === 'pending' ? (
+                  <div className="review-actions">
+                    <button type="button" className="glass-btn ghost" onClick={() => reject.mutate(s.id)} disabled={reject.isPending || approve.isPending}>거절</button>
+                    <button type="button" className="glass-btn" onClick={() => approve.mutate(s.id)} disabled={reject.isPending || approve.isPending}>승인</button>
                   </div>
+                ) : (
+                  <span className={`review-badge ${s.status}`}>{s.status === 'approved' ? '승인됨' : '거절됨'}</span>
                 )}
               </div>
             </li>

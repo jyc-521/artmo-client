@@ -14,7 +14,7 @@ export default function AdminPage() {
   useRoom();
   return (
     <section className="page wide hall stack">
-      <HallHeader eyebrow="ADMIN" title="관리자" action={<Link to="/admin/sponsorships" className="btn small">협찬 심사</Link>} />
+      <HallHeader title="관리자" action={<Link to="/admin/sponsorships" className="btn small">협찬 심사</Link>} />
       <Users />
       <Artworks />
     </section>
