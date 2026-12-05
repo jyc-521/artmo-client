@@ -49,21 +49,21 @@ export default function LoginPage() {
     <section className="hall auth-room">
       <form className="stack auth-panel glass" onSubmit={onSubmit} noValidate>
         <p className="glass-logo" aria-hidden="true">ARTMO</p>
-        <h1 className="sr-only">Sign In</h1>
+        <h1 className="sr-only">로그인</h1>
         <nav className="glass-tabs" aria-label="로그인·회원가입">
           <span aria-current="page">Sign In</span>
           <Link to="/register" className="plain">Sign Up</Link>
         </nav>
         {notices}
         <div className="field">
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">이메일</label>
           <span className="icon-input">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
             <input id="email" type="email" autoComplete="email" placeholder="you@example.com" className="input" {...register('email', { required: true })} />
           </span>
         </div>
         <div className="field">
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">비밀번호</label>
           <span className="icon-input">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
             <input id="password" type={showPw ? 'text' : 'password'} autoComplete="current-password" className="input" {...register('password', { required: true })} />
@@ -74,10 +74,10 @@ export default function LoginPage() {
         </div>
         {message && <p className="field-error" role="alert" style={{ margin: 0 }}>{message}</p>}
         <button type="submit" className="glass-submit" disabled={formState.isSubmitting || !authConfigured}>
-          {formState.isSubmitting ? 'Signing in…' : 'Sign In'}
+          {formState.isSubmitting ? '로그인 중…' : '로그인'}
         </button>
-        <SocialLoginButtons english divider="or continue with" />
-        <p className="glass-foot">Don’t have an account? <Link to="/register" className="plain">Sign up</Link></p>
+        <SocialLoginButtons divider="또는 간편 로그인" />
+        <p className="glass-foot">처음이세요? <Link to="/register" className="plain">회원가입</Link></p>
       </form>
     </section>
   );
