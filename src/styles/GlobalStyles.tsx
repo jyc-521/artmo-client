@@ -315,7 +315,37 @@ const styles = css`
   .auth-panel.center { align-items: center; text-align: center; }
   .auth-panel .hall-title { font-size: 28px; }
   .auth-panel .muted, .hall .muted { color: ${r.textMuted}; }
-  .hall a:not(.btn):not(.tile):not(.record):not(.back-link) { color: ${r.accent}; }
+  .hall a:not(.btn):not(.tile):not(.record):not(.back-link):not(.plain) { color: ${r.accent}; }
+
+
+  /* 소셜 로그인 공통 */
+  .social .social-buttons { display: flex; flex-direction: column; gap: 10px; }
+  .social-btn { gap: 12px; }
+  .or-divider { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; font-size: 13px; color: ${r.textMuted}; }
+  .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: ${r.panelLine}; }
+  /* 로그인: 반투명 판 + 탭 */
+  .auth-panel.glass { max-width: 400px; gap: 18px; padding: 36px 32px 32px; border-radius: 22px; background: rgba(34, 30, 25, 0.5);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(238, 231, 220, 0.16); }
+  .glass-logo { margin: 0; text-align: center; font-family: ${theme.font.serif}; font-weight: 700; letter-spacing: 8px; font-size: 22px; color: ${r.text}; }
+  .glass-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid ${r.panelLine}; margin-bottom: 6px; }
+  .glass-tabs > * { padding: 12px 0 14px; text-align: center; font-size: 19px; text-decoration: none; }
+  .glass-tabs span { color: ${r.text}; border-bottom: 2px solid ${r.text}; margin-bottom: -1px; }
+  .hall .glass-tabs a:not(.btn) { color: ${r.textMuted}; }
+  .hall .glass-tabs a:not(.btn):hover { color: ${r.text}; }
+  .glass .field label { color: ${r.text}; font-size: 15px; }
+  .icon-input { position: relative; display: block; }
+  .icon-input > svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: ${r.textMuted}; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  .hall .glass .input { padding-left: 48px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); }
+  .icon-input .eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .icon-input .eye svg { width: 20px; height: 20px; fill: none; stroke: ${r.textMuted}; stroke-width: 1.5; stroke-linecap: round; }
+  .glass-submit { margin-top: 6px; min-height: 54px; border: 0; border-radius: 12px; background: #E9E1D4; color: #1F1B17; font-size: 17px; font-weight: 600; cursor: pointer; transition: background 0.2s ease; }
+  .glass-submit:hover { background: #F3ECE1; }
+  .glass-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  body.room .hall .glass .social-btn, body.room .hall .glass .social-btn:hover { color: ${r.text}; }
+  .hall .glass .social-btn { background: transparent; border-color: rgba(238, 231, 220, 0.18); color: ${r.text}; border-radius: 12px; font-weight: 500; }
+  .hall .glass .social-btn:hover { background: rgba(255, 255, 255, 0.04); color: ${r.text}; }
+  .glass-foot { margin: 8px 0 0; text-align: center; font-size: 15px; color: ${r.textMuted}; }
+  .hall .glass-foot a:not(.btn) { margin-left: 6px; color: ${r.text}; font-weight: 600; text-decoration: none; }
 
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
