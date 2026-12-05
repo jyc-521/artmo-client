@@ -7,6 +7,8 @@ import Loading from '../components/Loading';
 import ArtworkImage from '../components/ArtworkImage';
 import { messageOf } from '../utils/errorMessage';
 import type { Sponsorship } from '../types';
+import { useRoom } from '../hooks/useRoom';
+import HallHeader from '../components/HallHeader';
 
 const FILTERS: { key: Sponsorship['status']; label: string }[] = [
   { key: 'pending', label: '심사 대기' },
@@ -15,6 +17,7 @@ const FILTERS: { key: Sponsorship['status']; label: string }[] = [
 ];
 
 export default function AdminSponsorshipsPage() {
+  useRoom();
   const [status, setStatus] = useState<Sponsorship['status']>('pending');
   const queryClient = useQueryClient();
   const q = useQuery({ queryKey: ['admin-sponsorships', status], queryFn: () => sponsorshipService.list(status) });
@@ -27,11 +30,8 @@ export default function AdminSponsorshipsPage() {
   const reject = useMutation({ mutationFn: sponsorshipService.reject, onSuccess: () => done('거절했어요.'), onError: (e) => toast.error(messageOf(e)) });
 
   return (
-    <section className="page wide stack">
-      <div className="row-between">
-        <h1 className="h1" style={{ fontSize: 28 }}>협찬 심사</h1>
-        <Link to="/admin">관리자 홈</Link>
-      </div>
+    <section className="page wide hall stack">
+      <HallHeader eyebrow="ADMIN" title="협찬 심사" action={<Link to="/admin" className="btn small secondary">관리자 홈</Link>} />
       <div className="chips" role="group" aria-label="상태">
         {FILTERS.map((f) => <button key={f.key} type="button" className="chip" aria-pressed={status === f.key} onClick={() => setStatus(f.key)}>{f.label}</button>)}
       </div>

@@ -6,10 +6,12 @@ import { authConfigured } from '../config/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import SocialLoginButtons from '../components/SocialLoginButtons';
 import { messageOf } from '../utils/errorMessage';
+import { useRoom } from '../hooks/useRoom';
 
 interface Form { email: string; password: string }
 
 export default function LoginPage() {
+  useRoom();
   const { register, handleSubmit, formState } = useForm<Form>();
   const [message, setMessage] = useState('');
   const [params] = useSearchParams();
@@ -35,9 +37,10 @@ export default function LoginPage() {
   });
 
   return (
-    <section className="page" style={{ maxWidth: 440 }}>
-      <form className="stack" onSubmit={onSubmit} noValidate>
-        <h1 className="h1" style={{ fontSize: 28 }}>로그인</h1>
+    <section className="hall auth-room">
+      <form className="stack auth-panel" onSubmit={onSubmit} noValidate>
+        <p className="hall-eyebrow">WELCOME BACK</p>
+        <h1 className="hall-title">로그인</h1>
         <p className="muted" style={{ margin: 0 }}>추천 기록과 저장한 작품을 모아 볼 수 있어요.</p>
         {!authConfigured && <p className="notice">로그인 설정(Supabase 환경변수)이 아직 없어요.</p>}
         {notice && <p className="muted" role="status">{notice}</p>}

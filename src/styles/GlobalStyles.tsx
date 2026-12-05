@@ -303,8 +303,37 @@ const styles = css`
   .hall .status.approved { border-color: ${r.accent}; color: ${r.accent}; }
   .hall .status.rejected { color: #E0A59C; border-color: rgba(224, 165, 156, 0.4); }
 
+
+  /* 로그인·회원가입·404: 홈 전시실 사진을 화면 가득 깔고, 벽 위에 반투명 판 */
+  .hall.auth-room { flex: 1; display: grid; place-items: center; min-height: max(560px, calc(100svh - 125px)); padding: 48px 20px 96px;
+    background: linear-gradient(rgba(20, 17, 14, 0.55), rgba(20, 17, 14, 0.7)), url(/home-bg-m.webp) center top / cover no-repeat, ${r.wall}; }
+  @media (min-width: 900px) { .hall.auth-room { min-height: max(600px, calc(100svh - 61px)); padding: 64px 24px;
+    background: linear-gradient(rgba(20, 17, 14, 0.5), rgba(20, 17, 14, 0.66)), url(/home-bg.webp) center / cover no-repeat, ${r.wall}; } }
+  .hall.auth-room::before { display: none; }
+  .auth-panel { width: 100%; max-width: 420px; padding: 36px 28px; border: 1px solid ${r.panelLine}; border-radius: ${theme.radius.md};
+    background: rgba(24, 21, 18, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+  .auth-panel.center { align-items: center; text-align: center; }
+  .auth-panel .hall-title { font-size: 28px; }
+  .auth-panel .muted, .hall .muted { color: ${r.textMuted}; }
+  .hall a:not(.btn):not(.tile):not(.record):not(.back-link) { color: ${r.accent}; }
+
+  /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
+  .hall.detail { padding-top: 32px; }
+  .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; color: ${r.textMuted}; text-decoration: none; }
+  .back-link:hover { color: ${r.accent}; }
+  .hall.detail .artwork-frame img { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 70px rgba(0, 0, 0, 0.6); }
+  .hall.detail .work-title { font-family: ${theme.font.serif}; color: ${r.text}; }
+  @media (min-width: 900px) { .hall.detail .result-layout { align-items: center; min-height: calc(100svh - 220px); } .hall.detail .work-title { font-size: 34px !important; } }
+
+  /* 관리자 표 */
+  .hall table { color: ${r.text}; }
+  .hall th { color: ${r.textMuted}; font-weight: 600; font-size: 13px; }
+  .hall th, .hall td { border-bottom-color: ${r.panelLine}; }
+  .hall select { background: rgba(0, 0, 0, 0.25); border: 1px solid ${r.panelLine}; color: ${r.text}; border-radius: ${theme.radius.sm}; padding: 6px 8px; }
+  .hall .h2 { color: ${r.text}; }
   /* 입력 폼(협찬·내 정보) */
   .hall .field label { color: ${r.textMuted}; }
+  .hall select option { background: ${r.surface}; }
   .hall .input, .hall .textarea { background: rgba(0, 0, 0, 0.22); border-color: ${r.panelLine}; color: ${r.text}; }
   .hall .input::placeholder, .hall .textarea::placeholder { color: ${r.textMuted}; opacity: 0.6; }
   .hall .input:focus, .hall .textarea:focus { border-color: ${r.accent}; box-shadow: 0 0 0 3px rgba(242, 183, 64, 0.15); }

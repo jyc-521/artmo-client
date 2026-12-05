@@ -7,14 +7,14 @@ import { useAuth } from '../contexts/AuthContext';
 import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
 import type { UserType } from '../types';
+import { useRoom } from '../hooks/useRoom';
+import HallHeader from '../components/HallHeader';
 
 export default function AdminPage() {
+  useRoom();
   return (
-    <section className="page wide stack">
-      <div className="row-between">
-        <h1 className="h1" style={{ fontSize: 28 }}>관리자</h1>
-        <Link to="/admin/sponsorships" className="btn small">협찬 심사</Link>
-      </div>
+    <section className="page wide hall stack">
+      <HallHeader eyebrow="ADMIN" title="관리자" action={<Link to="/admin/sponsorships" className="btn small">협찬 심사</Link>} />
       <Users />
       <Artworks />
     </section>

@@ -6,10 +6,12 @@ import { authConfigured } from '../config/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import SocialLoginButtons from '../components/SocialLoginButtons';
 import { messageOf } from '../utils/errorMessage';
+import { useRoom } from '../hooks/useRoom';
 
 interface Form { name: string; email: string; password: string; confirm: string }
 
 export default function RegisterPage() {
+  useRoom();
   const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<Form>();
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
@@ -33,18 +35,21 @@ export default function RegisterPage() {
 
   if (sent) {
     return (
-      <section className="page center" style={{ maxWidth: 440 }}>
-        <h1 className="h2">가입 확인 메일을 보냈어요</h1>
+      <section className="hall auth-room">
+        <div className="stack auth-panel center">
+        <h1 className="hall-title">가입 확인 메일을 보냈어요</h1>
         <p className="muted">메일의 링크를 누르면 가입이 끝나요.</p>
         <Link to="/login" className="btn">로그인으로</Link>
+        </div>
       </section>
     );
   }
 
   return (
-    <section className="page" style={{ maxWidth: 440 }}>
-      <form className="stack" onSubmit={onSubmit} noValidate>
-        <h1 className="h1" style={{ fontSize: 28 }}>회원가입</h1>
+    <section className="hall auth-room">
+      <form className="stack auth-panel" onSubmit={onSubmit} noValidate>
+        <p className="hall-eyebrow">JOIN ARTMO</p>
+        <h1 className="hall-title">회원가입</h1>
         <div className="field">
           <label htmlFor="name">이름</label>
           <input id="name" className="input" autoComplete="nickname" {...register('name', { required: '이름을 입력해 주세요.', maxLength: { value: 80, message: '80자 이하로 입력해 주세요.' } })} />

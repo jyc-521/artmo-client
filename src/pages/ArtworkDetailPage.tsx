@@ -6,10 +6,12 @@ import { useAuth } from '../contexts/AuthContext';
 import ArtworkImage from '../components/ArtworkImage';
 import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
+import { useRoom } from '../hooks/useRoom';
 
 const MUSEUM: Record<string, string> = { met: '메트로폴리탄 미술관', aic: '시카고 미술관', sponsor: 'ARTMO 협찬 작가' };
 
 export default function ArtworkDetailPage() {
+  useRoom();
   const id = Number(useParams().id);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -26,12 +28,13 @@ export default function ArtworkDetailPage() {
     onError: (e) => toast.error(messageOf(e)),
   });
 
-  if (query.isPending) return <section className="page"><Loading /></section>;
-  if (query.isError) return <section className="page center"><p>{messageOf(query.error)}</p><Link to="/artworks">갤러리로</Link></section>;
+  if (query.isPending) return <section className="page wide hall"><Loading /></section>;
+  if (query.isError) return <section className="page wide hall center"><p>{messageOf(query.error)}</p><Link to="/artworks">갤러리로</Link></section>;
   const art = query.data;
 
   return (
-    <section className="page wide">
+    <section className="page wide hall detail">
+      <Link to="/artworks" className="back-link">← 갤러리</Link>
       <div className="result-layout">
         <div className="artwork-frame"><ArtworkImage artwork={art} loading="eager" /></div>
         <div className="stack">
