@@ -8,7 +8,7 @@ import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
 import { useRoom } from '../hooks/useRoom';
 
-const MUSEUM: Record<string, string> = { met: '메트로폴리탄 미술관', aic: '시카고 미술관', sponsor: 'ARTMO 협찬 작가' };
+const MUSEUM: Record<string, string> = { met: 'The Metropolitan Museum of Art', aic: 'The Art Institute of Chicago', sponsor: 'ARTMO Sponsored Artist' };
 
 export default function ArtworkDetailPage() {
   useRoom();
@@ -38,34 +38,31 @@ export default function ArtworkDetailPage() {
       <div className="result-layout">
         <div className="artwork-frame"><ArtworkImage artwork={art} loading="eager" /></div>
         <div className="stack">
-          <div className="stack tight">
-            <h1 className="work-title" style={{ fontSize: 26 }}>{art.title}</h1>
-            <span className="muted">{[art.artist, art.year, art.medium].filter(Boolean).join(' · ')}</span>
+          <div className="row-between" style={{ alignItems: 'flex-start' }}>
+            <div className="stack tight">
+              <h1 className="work-title" style={{ fontSize: 26 }}>{art.title}</h1>
+              <span className="muted">{[art.artist, art.year, art.medium].filter(Boolean).join(' · ')}</span>
+            </div>
+            <button type="button" className="heart" aria-label={isSaved ? '저장 취소' : '작품 저장'} title={isSaved ? '저장 취소' : '작품 저장'}
+              aria-pressed={isSaved} disabled={toggle.isPending}
+              onClick={() => (isAuthenticated ? toggle.mutate() : navigate('/login', { state: { from: `/artworks/${id}` } }))}>
+              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" />
+              </svg>
+            </button>
           </div>
-          {art.emotionTags.length > 0 && (
-            <ul className="tags" aria-label="감정 태그" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-              {art.emotionTags.map((t) => (
-                <li key={t}><Link className="tag" to={`/artworks?tag=${encodeURIComponent(t)}`} style={{ textDecoration: 'none' }}>#{t}</Link></li>
-              ))}
-            </ul>
-          )}
           {art.description && (
             <section className="stack tight">
               <h2 className="h2" style={{ fontSize: 17 }}>작품 해설</h2>
               <p style={{ margin: 0, lineHeight: 1.8 }}>{art.description}</p>
             </section>
           )}
-          <div className="notice row-between" style={{ flexDirection: 'row' }}>
-            <span className="muted" style={{ fontSize: 14 }}>{MUSEUM[art.source] ?? ''}{art.isPublicDomain ? ' · 퍼블릭 도메인' : ''}</span>
-            {art.sourceUrl && <a href={art.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ fontSize: 14 }}>미술관에서 보기</a>}
-          </div>
-          <div className="btn-row">
-            <button type="button" className="btn secondary" disabled={toggle.isPending}
-              onClick={() => (isAuthenticated ? toggle.mutate() : navigate('/login', { state: { from: `/artworks/${id}` } }))}>
-              {isSaved ? '♥ 저장됨' : '♡ 작품 저장'}
-            </button>
-            <Link to="/" className="btn">내 기분으로 카드 만들기</Link>
-          </div>
+          {MUSEUM[art.source] && <p className="museum-name">{MUSEUM[art.source]}</p>}
+          {art.source !== 'sponsor' && art.sourceUrl && (
+            <a className="detail-link" href={art.sourceUrl} target="_blank" rel="noopener noreferrer">
+              작품 상세 정보보기 <span aria-hidden="true">→</span><span className="sr-only">(새 창)</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

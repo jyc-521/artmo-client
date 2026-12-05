@@ -319,6 +319,14 @@ const styles = css`
 
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
+  .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }
+  .detail-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; padding: 0 0 8px;
+    font-size: 17px; font-weight: 600; letter-spacing: 0.2px; color: ${r.text}; text-decoration: none; border-bottom: 1px solid ${r.accentSoft}; transition: color 0.2s ease, border-color 0.2s ease; }
+  .detail-link span[aria-hidden] { color: ${r.accent}; transition: transform 0.25s ease; }
+  .detail-link:hover { color: ${r.accent}; border-color: ${r.accent}; }
+  .detail-link:hover span[aria-hidden] { transform: translateX(6px); }
+  .hall a.detail-link { color: ${r.text}; }
+  .hall a.detail-link:hover { color: ${r.accent}; }
   .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; color: ${r.textMuted}; text-decoration: none; }
   .back-link:hover { color: ${r.accent}; }
   .hall.detail .artwork-frame img { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 70px rgba(0, 0, 0, 0.6); }
