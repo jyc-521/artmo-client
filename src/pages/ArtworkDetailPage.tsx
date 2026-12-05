@@ -38,18 +38,18 @@ export default function ArtworkDetailPage() {
       <div className="result-layout">
         <div className="artwork-frame"><ArtworkImage artwork={art} loading="eager" /></div>
         <div className="stack">
-          <div className="row-between" style={{ alignItems: 'flex-start' }}>
-            <div className="stack tight">
+          <div className="stack tight">
+            <div className="title-row">
               <h1 className="work-title" style={{ fontSize: 26 }}>{art.title}</h1>
-              <span className="muted">{[art.artist, art.year, art.medium].filter(Boolean).join(' · ')}</span>
-            </div>
-            <button type="button" className="heart" aria-label={isSaved ? '저장 취소' : '작품 저장'} title={isSaved ? '저장 취소' : '작품 저장'}
+              <button type="button" className="heart" aria-label={isSaved ? '저장 취소' : '작품 저장'} title={isSaved ? '저장 취소' : '작품 저장'}
               aria-pressed={isSaved} disabled={toggle.isPending}
               onClick={() => (isAuthenticated ? toggle.mutate() : navigate('/login', { state: { from: `/artworks/${id}` } }))}>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" />
               </svg>
-            </button>
+              </button>
+            </div>
+            <span className="muted">{[art.artist, art.year, art.medium].filter(Boolean).join(' · ')}</span>
           </div>
           {art.description && (
             <section className="stack tight">
