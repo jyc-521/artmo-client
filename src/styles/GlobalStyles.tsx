@@ -149,7 +149,7 @@ const styles = css`
   .label-meta { font-size: 13px; letter-spacing: 0.3px; }
   .track { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid ${r.accentSoft}; }
   .heart { flex-shrink: 0; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-  .heart svg { fill: none; stroke: ${r.accent}; stroke-width: 1.8; transition: fill 0.2s ease, transform 0.2s ease; }
+  .heart svg { fill: none; stroke: ${r.accent}; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transition: fill 0.2s ease, transform 0.2s ease; }
   .heart:hover svg { transform: scale(1.1); }
   .heart[aria-pressed='true'] svg { fill: ${r.accent}; }
   .heart:disabled { cursor: wait; opacity: 0.6; }

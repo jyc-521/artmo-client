@@ -45,7 +45,7 @@ export default function ArtworkDetailPage() {
               aria-pressed={isSaved} disabled={toggle.isPending}
               onClick={() => (isAuthenticated ? toggle.mutate() : navigate('/login', { state: { from: `/artworks/${id}` } }))}>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" />
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
               </button>
             </div>
