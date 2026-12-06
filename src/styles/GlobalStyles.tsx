@@ -41,6 +41,19 @@ const styles = css`
   .bottomnav a { display: flex; align-items: center; justify-content: center; text-decoration: none; color: ${c.textMuted}; font-size: 14px; }
   .bottomnav a.active { color: ${c.accent}; font-weight: 700; }
   @media (min-width: 900px) { .bottomnav { display: none; } }
+  /* 푸터: 작은 회색 글씨, 모바일은 세 줄로 쌓고 아래 메뉴(64px) 위에 둔다 */
+  .site-footer { background: #15120F; border-top: 1px solid rgba(238, 231, 220, 0.08); color: rgba(238, 231, 220, 0.55); font-size: 13px; }
+  .site-footer-inner { max-width: 1440px; margin: 0 auto; padding: 28px 24px 92px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .site-footer p { margin: 0; line-height: 1.6; }
+  .site-footer-brand { display: flex; align-items: baseline; gap: 10px; }
+  .site-footer-brand .logo { font-size: 15px; color: #EEE7DC; letter-spacing: 0.24em; }
+  .site-footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+  body .site-footer .site-footer-links a { color: rgba(238, 231, 220, 0.75); text-decoration: none; }
+  body .site-footer .site-footer-links a:hover { color: #EEE7DC; }
+  .site-footer-links b { color: #EEE7DC; font-weight: 700; }
+  @media (min-width: 900px) {
+    .site-footer-inner { flex-direction: row; align-items: center; justify-content: space-between; padding: 28px 48px; gap: 24px; }
+  }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: ${theme.radius.md}; border: 1px solid ${c.accent}; background: ${c.accent}; color: ${c.accentText}; font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; }
   .btn:hover { color: ${c.accentText}; filter: brightness(1.12); }

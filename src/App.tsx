@@ -9,6 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
+import Footer from './components/Footer';
 import NotFound from './components/NotFound';
 import HomePage from './pages/HomePage';
 import ResultPage from './pages/ResultPage';
@@ -51,6 +52,7 @@ export default function App() {
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
+            <Footer />
             <BottomNav />
           </div>
           <ToastContainer position="bottom-center" autoClose={3000} theme="light" />
