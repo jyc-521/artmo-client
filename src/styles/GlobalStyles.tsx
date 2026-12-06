@@ -338,7 +338,7 @@ const styles = css`
   /* 한 달 요약 */
   .recap-dash { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 4.2svh, 46px); min-height: 100svh;
     padding: max(60px, 9svh) 24px max(20px, 4svh); scroll-snap-align: start; }
-  .recap-dash-eyebrow { margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 28px; color: ${r.text}; }
+  .recap-dash-eyebrow { margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 34px; color: ${r.text}; }
   .recap-lead { margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: clamp(16px, 2.2svh, 18px); line-height: 1.7; color: ${r.text}; }
   .recap-lead strong { color: ${r.accent}; font-weight: 600; white-space: nowrap; }
   .recap-sub a { white-space: nowrap; }
@@ -382,8 +382,8 @@ const styles = css`
 
   /* 작은 휴대폰(세로 720px 이하): 요약이 한 화면에 들어가게 조금 줄인다 */
   @media (max-width: 899px) and (max-height: 720px) {
-    .recap-dash { padding-top: 56px; }
-    .recap-dash-eyebrow { font-size: 24px; }
+    .recap-dash { padding-top: 48px; gap: 10px; }
+    .recap-dash-eyebrow { font-size: 30px; }
     .recap-lead { font-size: 15px; line-height: 1.6; }
     .recap-artist { font-size: 20px; }
     .recap-bars li { font-size: 14px; }
@@ -402,7 +402,7 @@ const styles = css`
     .recap-more { display: none; }
     .recap-dash { overflow: hidden; padding: 56px 56px 48px; gap: 30px; justify-content: center; }
     .recap-dash { min-height: 0; }
-    .recap-dash-eyebrow { font-size: 30px; }
+    .recap-dash-eyebrow { font-size: 38px; }
     .recap-lead { font-size: 21px; }
     .recap-stats > div { padding: 14px 0; } .recap-stats dd { font-size: 36px; }
     .recap-dash { padding: 56px 56px 48px; gap: 30px; } .recap-lead { line-height: 1.7; }
