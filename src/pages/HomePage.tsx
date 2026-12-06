@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { recommendationService } from '../services/recommendationApi';
-import { useAuth } from '../contexts/AuthContext';
 import { messageOf, statusOf } from '../utils/errorMessage';
 
 const MIN = 5;
@@ -15,7 +14,6 @@ export default function HomePage() {
   const [fieldError, setFieldError] = useState('');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { isAuthenticated } = useAuth();
   const length = sentence.trim().length;
   // 입구도 전시실과 같은 어두운 분위기(머리말·하단 메뉴 포함).
   useEffect(() => {
@@ -99,7 +97,7 @@ export default function HomePage() {
           <button type="submit" className="btn enter-btn" disabled={mutation.isPending || length === 0}>
             {mutation.isPending ? '작품을 거는 중…' : hint ? '다시 찾기' : <>전시실 입장 <span className="enter-arrow" aria-hidden="true">→</span></>}
           </button>
-          <p className="gate-info">입장 무료 · {isAuthenticated ? '하루 10회' : '하루 3회 (로그인 시 10회)'}</p>
+          <p className="gate-info">입장 무료</p>
         </form>
       </div>
     </section>
