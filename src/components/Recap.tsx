@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import ArtworkImage from './ArtworkImage';
@@ -15,6 +15,24 @@ export default function Recap({ data, name, saved, onClose, onSeeAll }: { data: 
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [onClose]);
+
+  // 모바일 작품 줄 아래 흰 스크롤 막대(아이폰은 기본 막대가 넘길 때만 잠깐 보여서 직접 그린다)
+  const stripRef = useRef<HTMLUListElement>(null);
+  const [bar, setBar] = useState({ left: 0, width: 100 });
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const update = () => {
+      const width = el.scrollWidth > 0 ? Math.min(100, (el.clientWidth / el.scrollWidth) * 100) : 100;
+      const max = el.scrollWidth - el.clientWidth;
+      setBar({ width, left: max > 0 ? (el.scrollLeft / max) * (100 - width) : 0 });
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    el.addEventListener('load', update, true); // 그림이 불러와지면 줄 길이가 바뀐다
+    window.addEventListener('resize', update);
+    return () => { el.removeEventListener('scroll', update); el.removeEventListener('load', update, true); window.removeEventListener('resize', update); };
+  }, []);
 
   const glow = data.art?.imageUrl ? { backgroundImage: `url("${data.art.imageUrl}")` } : undefined;
   const top3 = data.tagCounts.slice(0, 3);
@@ -67,7 +85,7 @@ export default function Recap({ data, name, saved, onClose, onSeeAll }: { data: 
           {data.artworks.length > 0 && (
             <div className="recap-block">
               <h3 className="recap-label">지난달 만난 작품</h3>
-              <ul className="recap-strip">
+              <ul className="recap-strip" ref={stripRef}>
                 {data.artworks.slice(0, RECAP_WORKS_MAX).map((a) => (
                   <li key={a.id}><Link to={`/artworks/${a.id}`} onClick={onClose} aria-label={`${a.title} 자세히 보기`}><ArtworkImage artwork={a} className="recap-piece" /></Link></li>
                 ))}
@@ -80,6 +98,7 @@ export default function Recap({ data, name, saved, onClose, onSeeAll }: { data: 
                   </li>
                 )}
               </ul>
+              {bar.width < 100 && <div className="recap-scroll" aria-hidden="true"><i style={{ width: `${bar.width}%`, left: `${bar.left}%` }} /></div>}
             </div>
           )}
 

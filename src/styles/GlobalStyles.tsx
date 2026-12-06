@@ -305,11 +305,12 @@ const styles = css`
 
 
   /* 월간 리캡. 모바일: 화면 가득, 첫 화면 감정 판 → 아래로 내리면 요약. PC: 왼쪽 감정 판(3:4) + 오른쪽 요약 */
-  .recap-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  .recap-overlay { position: fixed; inset: 0; z-index: 1001; display: grid; place-items: center;
     background: rgba(10, 9, 8, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: recap-in 0.35s ease both; }
   @keyframes recap-in { from { opacity: 0; } to { opacity: 1; } }
-  .recap-sheet { position: relative; isolation: isolate; width: 100vw; height: 100svh; overflow-y: auto; overscroll-behavior: contain; background: ${r.wall}; color: ${r.text}; }
+  .recap-sheet { position: fixed; inset: 0; isolation: isolate; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; background: ${r.wall}; color: ${r.text}; }
   .recap-sheet:focus { outline: none; }
+  .recap-sheet::-webkit-scrollbar { display: none; }
   .recap-glow { position: fixed; inset: -20%; z-index: -2; background-size: cover; background-position: center; filter: blur(70px) saturate(1.2); opacity: 0.45; pointer-events: none; }
   .recap-shade { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(31, 27, 23, 0.9) 22%, rgba(31, 27, 23, 0.94) 72%, rgba(20, 17, 14, 0.4)); }
@@ -346,12 +347,21 @@ const styles = css`
   .recap-stats dd { margin: 6px 0 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 38px; line-height: 1; color: ${r.text}; }
   .recap-block { display: flex; flex-direction: column; gap: 14px; }
   .recap-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: ${r.textMuted}; }
-  .recap-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 12px; margin: 0; padding: 4px 2px 12px; list-style: none; }
+  /* 만난 작품: 모바일은 옆으로 넘기고(아래 흰 스크롤 막대), PC는 상자 안에서 아래로 스크롤 */
+  .recap-strip { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 14px; margin: 0 -24px; padding: 6px 24px 18px; list-style: none;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+  @supports not selector(::-webkit-scrollbar) { .recap-strip { scrollbar-width: none; } }
+  .recap-strip::-webkit-scrollbar { display: none; }
+  .recap-scroll { position: relative; height: 3px; margin-top: -4px; border-radius: 2px; background: rgba(238, 231, 220, 0.14); }
+  .recap-scroll i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: rgba(238, 231, 220, 0.8); }
+  .recap-strip { scroll-padding-inline: 24px; }
+  .recap-strip li { scroll-snap-align: start; }
+
   .recap-strip li { flex: none; }
   .recap-strip a { display: block; }
-  .recap-piece { display: block; height: 80px; width: auto; max-width: 128px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
-  .recap-strip li:nth-child(even) .recap-piece { height: 64px; }
-  .recap-more-works { height: 64px; width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  .recap-piece { display: block; height: 104px; width: auto; max-width: 168px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
+  .recap-strip li:nth-child(even) .recap-piece { height: 84px; }
+  .recap-more-works { height: 84px; width: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     border-radius: 6px; border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.05); color: ${r.text}; cursor: pointer;
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background 0.2s ease; }
   .recap-more-works span { font-size: 22px; line-height: 1; letter-spacing: 2px; }
@@ -370,7 +380,7 @@ const styles = css`
 
   @media (min-width: 900px) {
     .recap-overlay { padding: 24px; }
-    .recap-sheet { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(1240px, 100%); height: min(820px, calc(100svh - 48px));
+    .recap-sheet { position: relative; inset: auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(1240px, 100%); height: min(820px, calc(100svh - 48px));
       overflow: hidden; border-radius: 20px; border: 1px solid rgba(238, 231, 220, 0.12); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
     .recap-glow, .recap-shade { position: absolute; }
     .recap-close { position: absolute; }
@@ -383,7 +393,14 @@ const styles = css`
     .recap-dash { overflow-y: auto; padding: 64px 56px 56px; gap: 34px; justify-content: center; }
     .recap-lead { font-size: 22px; }
     .recap-cols { grid-template-columns: 1.2fr 1fr; gap: 40px; }
-    .recap-strip { flex-wrap: wrap; overflow: visible; row-gap: 18px; }
+    .recap-strip { flex-wrap: wrap; margin: 0; padding: 6px 16px 6px 2px; row-gap: 18px; max-height: 236px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+    .recap-scroll { display: none; }
+    .recap-strip::-webkit-scrollbar { display: block; width: 4px; }
+    .recap-strip::-webkit-scrollbar-button { display: none; height: 0; }
+    .recap-strip::-webkit-scrollbar-track { background: rgba(238, 231, 220, 0.12); border-radius: 2px; }
+    .recap-strip::-webkit-scrollbar-thumb { background: rgba(238, 231, 220, 0.8); border-radius: 2px; }
+    /* 크롬 121+는 scrollbar-color가 있으면 위 모양을 무시하므로, 위 모양을 못 쓰는 브라우저(파이어폭스)에만 준다 */
+    @supports not selector(::-webkit-scrollbar) { .recap-strip { scrollbar-width: thin; scrollbar-color: rgba(238, 231, 220, 0.8) rgba(238, 231, 220, 0.12); } }
     .recap-piece { height: 100px; } .recap-strip li:nth-child(even) .recap-piece { height: 80px; }
     .recap-more-works { height: 80px; }
   }

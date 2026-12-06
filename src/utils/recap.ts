@@ -29,7 +29,7 @@ export const RECAP_SLOTS = [
 ];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const RECAP_MIN = 3; // 지난달 기분이 이 개수 이상일 때만 리캡을 연다
-export const RECAP_WORKS_MAX = 6; // 요약에 거는 작품 수. 넘치면 '…'로 추천 기록에 안내
+export const RECAP_WORKS_MAX = 12; // 요약에 거는 작품 수(스크롤로 본다). 더 많으면 끝에 '…'로 추천 기록에 안내
 
 // 리캡은 지난달을 집계한다(1월이면 작년 12월).
 export function recapMonth(now = new Date()) {
