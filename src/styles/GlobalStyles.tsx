@@ -483,6 +483,10 @@ const styles = css`
   .review-title { font-family: ${theme.font.serif}; font-size: 20px; color: ${r.text}; }
   .review-desc { margin: 4px 0 0; color: ${r.text}; line-height: 1.6; }
   .review-meta { font-size: 13px; color: ${r.textMuted}; }
+  .review-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 2px 0 0; font-size: 14px; color: #FFFFFF; }
+  .review-bio { margin: 0; font-size: 14px; line-height: 1.6; color: ${r.textMuted}; }
+  .review-bio span { margin-right: 8px; font-size: 12px; color: ${r.text}; }
+  .hall a.review-link { color: ${r.text}; text-decoration: underline; text-underline-offset: 3px; }
   .review-actions { display: flex; gap: 10px; margin-top: 12px; }
   .glass-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 96px; padding: 0 22px; border-radius: 12px;
     border: 0; background: #E9E1D4; color: #1F1B17; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s ease; }
@@ -513,6 +517,35 @@ const styles = css`
   .login-pill:hover { background: rgba(233, 225, 212, 0.14); border-color: rgba(238, 231, 220, 0.35); }
   body.room .header .login-pill, body.room .header .login-pill:hover { color: ${r.text}; }
   .topnav a.login-pill { padding: 0 18px; min-height: 36px; margin-left: 4px; }
+
+  /* 협찬 신청(시안): 블러 판 섹션 + 오른쪽 미리보기 */
+  .sponsor-layout { display: grid; gap: 28px; align-items: start; }
+  .sponsor-layout.single { max-width: 860px; }
+  .sponsor-form { gap: 18px; }
+  .sp-section { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 26px 24px; min-width: 0; }
+  @media (min-width: 900px) { .sp-section { padding: 30px 32px; } }
+  .sp-legend { float: left; width: 100%; display: flex; align-items: baseline; gap: 12px; padding: 0; margin: 0 0 2px;
+    font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; color: ${r.text}; }
+  .sp-legend span { font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 16px; font-weight: 400; color: ${r.accent}; }
+  .sp-legend + * { clear: both; }
+  .sp-grid { display: grid; gap: 18px; }
+  @media (min-width: 700px) { .sp-grid { grid-template-columns: 1fr 1fr; } .sp-grid.three { grid-template-columns: 1fr 1fr 1fr; } }
+  .hall .sp-section .field label, .sp-label { display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: ${r.text}; }
+  .sp-section em { font-style: normal; font-size: 11px; color: ${r.accent}; }
+  .sp-label small { margin-left: auto; font-size: 12px; color: ${r.textMuted}; }
+  .sp-hint { font-size: 12px; color: ${r.textMuted}; }
+  .hall .sp-section .input, .hall .sp-section .textarea { border-radius: 12px; background: rgba(255, 255, 255, 0.03); border-color: rgba(238, 231, 220, 0.16); }
+  .sp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sp-tag { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(238, 231, 220, 0.16); background: rgba(255, 255, 255, 0.03);
+    color: ${r.textMuted}; font-size: 14px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+  .sp-tag:hover:not(:disabled) { color: ${r.text}; border-color: rgba(238, 231, 220, 0.35); }
+  .sp-tag[aria-pressed='true'] { background: #E9E1D4; border-color: #E9E1D4; color: #1F1B17; font-weight: 600; }
+  .sp-tag:disabled { opacity: 0.35; cursor: not-allowed; }
+  .sp-consent { display: flex; flex-direction: column; gap: 14px; padding: 22px 24px; }
+  .sp-consent label { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.6; color: ${r.text}; cursor: pointer; }
+  .sp-consent input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: #E9E1D4; }
+  .sp-submit { min-height: 54px; font-size: 16px; }
+
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
   .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }

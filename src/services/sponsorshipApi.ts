@@ -6,6 +6,13 @@ export interface SponsorshipInput {
   artistName: string;
   imageUrl: string;
   description: string;
+  email: string;
+  portfolioUrl: string;
+  artistBio: string;
+  year: string;
+  medium: string;
+  size: string;
+  emotionTags: string[];
   licenseAgreed: boolean;
   goodsConsent: boolean;
 }

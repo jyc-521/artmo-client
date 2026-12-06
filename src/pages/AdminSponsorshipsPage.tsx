@@ -44,9 +44,15 @@ export default function AdminSponsorshipsPage() {
               <ArtworkImage artwork={{ imageUrl: s.imageUrl, title: s.title, artist: s.artistName }} className="review-img" />
               <div className="stack tight">
                 <strong className="review-title">{s.title}</strong>
-                <span className="muted">{s.artistName} · {new Date(s.createdAt).toLocaleDateString('ko-KR')}</span>
+                <span className="muted">{[s.artistName, s.year, s.medium, s.size].filter(Boolean).join(' · ')} · {new Date(s.createdAt).toLocaleDateString('ko-KR')}</span>
+                {!!s.emotionTags?.length && <p className="review-tags">{s.emotionTags.map((t) => <span key={t}>#{t}</span>)}</p>}
                 {s.description && <p className="review-desc">{s.description}</p>}
-                <span className="review-meta">굿즈 동의 · {s.goodsConsent ? '예' : '아니오'}</span>
+                {s.artistBio && <p className="review-bio"><span>작가 소개</span>{s.artistBio}</p>}
+                <span className="review-meta">
+                  {s.email && <>{s.email} · </>}
+                  {s.portfolioUrl && <><a href={s.portfolioUrl} target="_blank" rel="noopener noreferrer" className="plain review-link">포트폴리오</a> · </>}
+                  굿즈 동의 {s.goodsConsent ? '예' : '아니오'}
+                </span>
                 {s.status === 'pending' ? (
                   <div className="review-actions">
                     <button type="button" className="glass-btn ghost" onClick={() => reject.mutate(s.id)} disabled={reject.isPending || approve.isPending}>거절</button>
