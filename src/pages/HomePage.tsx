@@ -97,7 +97,6 @@ export default function HomePage() {
           <button type="submit" className="btn enter-btn" disabled={mutation.isPending || length === 0}>
             {mutation.isPending ? '작품을 거는 중…' : hint ? '다시 찾기' : <>전시실 입장 <span className="enter-arrow" aria-hidden="true">→</span></>}
           </button>
-          <p className="gate-info">입장 무료</p>
         </form>
       </div>
     </section>

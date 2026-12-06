@@ -239,7 +239,6 @@ const styles = css`
   .gate-form .enter-btn:disabled { background: transparent; color: ${r.textMuted}; border-color: ${r.line}; filter: none; cursor: not-allowed; }
   .enter-arrow { display: inline-block; transition: transform 0.25s ease; }
   .enter-btn:not(:disabled):hover .enter-arrow { transform: translateX(6px); }
-  .gate-info { margin: 0; text-align: center; font-size: 13px; color: ${r.textMuted}; }
 
   /* 입장: 조명이 어두워지며 전시실로 */
   body::after { content: ''; position: fixed; inset: 0; z-index: 1000; pointer-events: none; background: ${r.bg}; opacity: 0; transition: opacity 0.55s ease; }
