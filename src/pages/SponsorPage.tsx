@@ -117,7 +117,7 @@ export default function SponsorPage() {
           <div className="glass-card sp-consent">
             <label>
               <input type="checkbox" {...register('licenseAgreed')} />
-              <span><strong>(필수)</strong> 이 작품의 저작권이 저에게 있으며, ARTMO가 작품을 추천 카드에 사용하고 사용자가 SNS에 공유하는 것에 동의합니다.</span>
+              <span><strong>(필수)</strong> 이 작품의 저작권이 작가 본인에게 있으며, ARTMO가 작품을 추천 카드에 사용하고 사용자가 SNS에 공유하는 것에 동의합니다.</span>
             </label>
             <label>
               <input type="checkbox" {...register('goodsConsent')} />
