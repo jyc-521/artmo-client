@@ -381,6 +381,14 @@ const styles = css`
   .nf-actions { display: flex; gap: 10px; width: 100%; margin-top: 18px; }
   .nf-actions .glass-btn { flex: 1; min-width: 0; }
   .hall a.glass-btn:not(.ghost) { color: #1F1B17; }
+
+  /* 머리글 로그인 버튼: 로그인 판과 같은 반투명 블러 */
+  .login-pill { display: inline-flex; align-items: center; min-height: 36px; padding: 0 18px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none;
+    color: ${r.text}; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(238, 231, 220, 0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease, border-color 0.2s ease; }
+  .login-pill:hover { background: rgba(233, 225, 212, 0.14); border-color: rgba(238, 231, 220, 0.35); }
+  body.room .header .login-pill, body.room .header .login-pill:hover { color: ${r.text}; }
+  .topnav a.login-pill { padding: 0 18px; min-height: 36px; margin-left: 4px; }
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
   .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }

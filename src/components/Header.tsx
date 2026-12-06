@@ -14,9 +14,9 @@ export default function Header() {
           {isAdmin && <NavLink to="/admin">관리자</NavLink>}
           {isAuthenticated
             ? <NavLink to="/me">마이페이지</NavLink>
-            : <Link to="/login" className="btn secondary small">로그인</Link>}
+            : <Link to="/login" className="login-pill">로그인</Link>}
         </nav>
-        {!isAuthenticated && <Link to="/login" className="header-login btn ghost small">로그인</Link>}
+        {!isAuthenticated && <Link to="/login" className="header-login login-pill">로그인</Link>}
       </div>
     </header>
   );
