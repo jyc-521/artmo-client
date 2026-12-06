@@ -51,8 +51,10 @@ const styles = css`
   body .site-footer .site-footer-links a { color: rgba(238, 231, 220, 0.75); text-decoration: none; }
   body .site-footer .site-footer-links a:hover { color: #EEE7DC; }
   .site-footer-links b { color: #EEE7DC; font-weight: 700; }
+  /* PC: 푸터 높이(78px)를 고정하고 홈·로그인 판이 그만큼 줄어 첫 화면 안에 함께 들어간다. 모바일은 내려야 보인다. */
   @media (min-width: 900px) {
-    .site-footer-inner { flex-direction: row; align-items: center; justify-content: space-between; padding: 28px 48px; gap: 24px; }
+    .site-footer { height: 78px; box-sizing: border-box; }
+    .site-footer-inner { height: 100%; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 48px; gap: 24px; }
   }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: ${theme.radius.md}; border: 1px solid ${c.accent}; background: ${c.accent}; color: ${c.accentText}; font-weight: 600; font-size: 16px; cursor: pointer; text-decoration: none; }
@@ -239,7 +241,7 @@ const styles = css`
   .gate { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; overflow: hidden; isolation: isolate;
     min-height: max(560px, calc(100svh - 125px)); padding: 36px 0 96px; color: ${r.text};
     background: url(/home-bg.webp) center / cover no-repeat, #1F1B17; }
-  @media (min-width: 900px) { .gate { min-height: max(600px, calc(100svh - 61px)); padding: 0 0 15svh; gap: 56px; } }
+  @media (min-width: 900px) { .gate { min-height: max(520px, calc(100svh - 61px - 78px)); padding: 0 0 15svh; gap: 56px; } }
   /* 모바일: 세로 배경(위에 그림 세 점, 아래 웨인스코팅). 입력창은 그림 아래 빈 벽에 */
   @media (max-width: 899px) {
     .gate { justify-content: flex-start; padding-top: 37svh;
@@ -459,7 +461,7 @@ const styles = css`
   /* 로그인·회원가입·404: 홈 전시실 사진을 화면 가득 깔고, 벽 위에 반투명 판 */
   .hall.auth-room { flex: 1; display: grid; place-items: center; min-height: max(560px, calc(100svh - 125px)); padding: 48px 20px 96px;
     background: linear-gradient(rgba(20, 17, 14, 0.55), rgba(20, 17, 14, 0.7)), url(/home-bg-m.webp) center top / cover no-repeat, ${r.wall}; }
-  @media (min-width: 900px) { .hall.auth-room { min-height: max(600px, calc(100svh - 61px)); padding: 64px 24px;
+  @media (min-width: 900px) { .hall.auth-room { min-height: max(600px, calc(100svh - 61px - 78px)); padding: 64px 24px;
     background: linear-gradient(rgba(20, 17, 14, 0.5), rgba(20, 17, 14, 0.66)), url(/home-bg.webp) center / cover no-repeat, ${r.wall}; } }
   .hall.auth-room::before { display: none; }
   .auth-panel { width: 100%; max-width: 420px; padding: 36px 28px; border: 1px solid ${r.panelLine}; border-radius: ${theme.radius.md};
