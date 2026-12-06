@@ -49,6 +49,7 @@ const styles = css`
   .btn.ghost { background: transparent; border-color: transparent; color: ${c.text}; padding: 0 8px; }
   .btn.ghost:hover { color: ${c.accent}; filter: none; }
   .btn.small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .glass-btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
   .btn.danger { background: ${c.danger}; border-color: ${c.danger}; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
   .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -572,8 +573,9 @@ const styles = css`
   .title-row { display: flex; align-items: center; gap: 4px; }
   .title-row .heart { width: 44px; height: 44px; margin-right: -10px; }
   .detail-link:hover span[aria-hidden] { transform: translateX(6px); }
-  .hall a.detail-link { color: ${r.text}; }
-  .hall a.detail-link:hover { color: ${r.accent}; }
+  .hall a.detail-link, .result-room a.detail-link { color: ${r.text}; }
+  .result-room .track .detail-link { margin-top: 6px; font-size: 14px; }
+  .hall a.detail-link:hover, .result-room a.detail-link:hover { color: ${r.accent}; }
   .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; color: ${r.textMuted}; text-decoration: none; }
   .back-link:hover { color: ${r.accent}; }
   .hall.detail .artwork-frame img { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5), 0 30px 70px rgba(0, 0, 0, 0.6); }
@@ -582,6 +584,11 @@ const styles = css`
 
   /* 관리자 표 */
   .hall table { color: ${r.text}; }
+  .user-table td { vertical-align: middle; }
+  .user-name { display: block; font-weight: 600; }
+  .user-uuid { display: block; margin-top: 2px; font-size: 12px; color: ${r.textMuted}; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .role-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; border: 1px solid rgba(238, 231, 220, 0.25); color: ${r.textMuted}; }
+  .role-badge.admin { color: ${r.accent}; border-color: ${r.accentSoft}; }
   .hall th { color: ${r.textMuted}; font-weight: 600; font-size: 13px; }
   .hall th, .hall td { border-bottom-color: ${r.panelLine}; }
   .hall select { background: rgba(0, 0, 0, 0.25); border: 1px solid ${r.panelLine}; color: ${r.text}; border-radius: ${theme.radius.sm}; padding: 6px 8px; }

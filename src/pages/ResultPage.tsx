@@ -95,6 +95,10 @@ export default function ResultPage() {
               <h1 className="work-title">{art.title}</h1>
               <span className="muted">{art.artist}{art.year ? ` · ${art.year}` : ''}</span>
               {art.medium && <span className="muted label-meta">{art.medium}</span>}
+              {/* 갤러리 작품처럼 작품 상세 화면으로 */}
+              <Link to={`/artworks/${art.id}`} className="detail-link">
+                작품 상세보기 <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <div className="track-actions">
               {/* 나의 기록: 마이페이지 추천 기록으로. 로그인 전이면 로그인 화면이 먼저 나온다. */}
