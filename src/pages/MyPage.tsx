@@ -70,12 +70,11 @@ export default function MyPage() {
 
 function History() {
   const queryClient = useQueryClient();
-  const [asking, setAsking] = useState<string | null>(null);
   const q = useQuery({ queryKey: ['my-recommendations'], queryFn: recommendationService.mine });
   const remove = useMutation({
     mutationFn: (id: string) => recommendationService.remove(id),
-    onSuccess: () => { setAsking(null); void queryClient.invalidateQueries({ queryKey: ['my-recommendations'] }); toast.success('추천 기록을 지웠어요.'); },
-    onError: (e) => { setAsking(null); toast.error(messageOf(e)); },
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['my-recommendations'] }); toast.success('추천 기록을 지웠어요.'); },
+    onError: (e) => toast.error(messageOf(e)),
   });
   if (q.isPending) return <Loading />;
   if (q.isError) return <p role="alert">{messageOf(q.error)}</p>;
@@ -83,7 +82,7 @@ function History() {
   return (
     <ul className="list">
       {q.data.map((r) => r.artwork && (
-        <li key={r.id} className={`record-item${asking === r.id ? ' asking' : ''}`}>
+        <li key={r.id} className="record-item">
           <Link to={`/result/${r.id}`} className="record">
             <ArtworkImage artwork={r.artwork} className="record-img" />
             <span className="stack tight">
@@ -91,17 +90,9 @@ function History() {
               <span className="record-meta">{r.artwork.title} · {r.artwork.artist} · {new Date(r.createdAt).toLocaleDateString('ko-KR')}</span>
             </span>
           </Link>
-          {/* 삭제: 한 번 더 확인한 뒤 지운다. 서버가 내 기록인지 다시 확인한다(남의 기록 403). */}
-          <span className="record-actions">
-            {asking === r.id ? (
-              <>
-                <button type="button" className="record-del danger" disabled={remove.isPending} onClick={() => remove.mutate(r.id)}>정말 삭제</button>
-                <button type="button" className="record-del" onClick={() => setAsking(null)}>취소</button>
-              </>
-            ) : (
-              <button type="button" className="record-del" aria-label={`“${r.inputText}” 기록 삭제`} onClick={() => setAsking(r.id)}>삭제</button>
-            )}
-          </span>
+          {/* 삭제: 누르면 바로 지운다. 서버가 내 기록인지 다시 확인한다(남의 기록 403). */}
+          <button type="button" className="record-del" disabled={remove.isPending && remove.variables === r.id}
+            aria-label={`“${r.inputText}” 기록 삭제`} onClick={() => remove.mutate(r.id)}>삭제</button>
         </li>
       ))}
     </ul>

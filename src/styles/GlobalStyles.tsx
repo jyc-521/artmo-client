@@ -309,16 +309,10 @@ const styles = css`
   body.room .record { color: ${r.text}; }
   .record-item { position: relative; }
   .record-item .record { padding-right: 84px; }
-  .record-item.asking .record { padding-right: 180px; }
-  .record-actions { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); display: flex; gap: 6px; }
-  .record-del { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: ${r.textMuted}; font-size: 13px; cursor: pointer; white-space: nowrap; }
-  .record-del:hover { color: ${r.text}; border-color: ${r.line}; }
-  @media (max-width: 599px) {
-    .record-item .record, .record-item.asking .record { padding-right: 60px; }
-    .record-actions { right: 8px; }
-    .record-item.asking .record-actions { position: static; transform: none; justify-content: flex-end; margin-top: 8px; }
-  }
-  .record-del.danger { color: #F0A49A; border-color: rgba(240, 164, 154, 0.45); }
+  .record-del { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: ${r.textMuted}; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .record-del:hover { color: #F0A49A; border-color: rgba(240, 164, 154, 0.45); }
+  .record-del:disabled { opacity: 0.5; cursor: wait; }
+  @media (max-width: 599px) { .record-item .record { padding-right: 60px; } .record-del { right: 6px; } }
   .record:hover { border-color: ${r.accentSoft}; background: rgba(238, 231, 220, 0.06); }
   .record-img { width: 64px; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); }
   .record-text { font-family: ${theme.font.serif}; font-weight: 600; line-height: 1.5; }
