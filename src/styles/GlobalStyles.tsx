@@ -304,31 +304,83 @@ const styles = css`
   .hall .status.rejected { color: #E0A59C; border-color: rgba(224, 165, 156, 0.4); }
 
 
-  /* 월간 리캡: 스토리 크기(9:16) 한 장을 화면 가운데에 띄운다. 글자 크기는 카드 폭 기준(cqw) */
-  .recap-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
+  /* 월간 리캡. 모바일: 화면 가득, 첫 화면 감정 판 → 아래로 내리면 요약. PC: 왼쪽 감정 판(3:4) + 오른쪽 요약 */
+  .recap-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
     background: rgba(10, 9, 8, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: recap-in 0.35s ease both; }
   @keyframes recap-in { from { opacity: 0; } to { opacity: 1; } }
-  .recap-card { position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
-    height: min(calc(100svh - 32px), calc((100vw - 32px) * 16 / 9)); aspect-ratio: 9 / 16; border-radius: 18px;
-    background: ${r.wall}; color: ${r.text}; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
-  @media (max-width: 599px) { .recap-overlay { padding: 0; } .recap-card { height: 100svh; width: 100vw; aspect-ratio: auto; border-radius: 0; } }
-  .recap-glow { position: absolute; inset: -20%; z-index: -2; background-size: cover; background-position: center; filter: blur(60px) saturate(1.2); opacity: 0.5; }
-  .recap-shade { position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(31, 27, 23, 0.92) 22%, rgba(31, 27, 23, 0.94) 72%, rgba(20, 17, 14, 0.35)); }
-  .recap-close { position: absolute; top: 3.5cqw; right: 3.5cqw; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
-    border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; }
+  .recap-sheet { position: relative; isolation: isolate; width: 100vw; height: 100svh; overflow-y: auto; overscroll-behavior: contain; background: ${r.wall}; color: ${r.text}; }
+  .recap-sheet:focus { outline: none; }
+  .recap-glow { position: fixed; inset: -20%; z-index: -2; background-size: cover; background-position: center; filter: blur(70px) saturate(1.2); opacity: 0.45; pointer-events: none; }
+  .recap-shade { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(31, 27, 23, 0.9) 22%, rgba(31, 27, 23, 0.94) 72%, rgba(20, 17, 14, 0.4)); }
+  .recap-close { position: fixed; top: 16px; right: 16px; z-index: 5; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(34, 30, 25, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; }
   body.room .recap-close:focus-visible { outline: 2px solid rgba(238, 231, 220, 0.6); outline-offset: 2px; }
-  .recap-card:focus { outline: none; }
   .recap-close svg { width: 18px; height: 18px; fill: none; stroke: ${r.text}; stroke-width: 1.8; stroke-linecap: round; }
+
+  /* 감정 판: 크기는 판 폭 기준(cqw) */
+  .recap-hero { position: relative; container-type: inline-size; height: 100svh; min-height: 560px; }
   .recap-month { position: absolute; left: 8.1cqw; top: 8.9cqw; margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-weight: 400;
     font-size: 13.9cqw; line-height: 0.9; letter-spacing: -0.2cqw; color: ${r.text}; }
   .recap-title { position: absolute; left: 8.1cqw; top: 25.5cqw; margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: 4.4cqw; color: #C9C0B4; }
   .recap-words { margin: 0; padding: 0; list-style: none; }
-  .recap-words li { position: absolute; font-family: ${theme.font.serif}; font-weight: 200; line-height: 1; white-space: nowrap; color: ${r.text}; }
+  .recap-words li { position: absolute; left: var(--l); top: var(--t); font-size: var(--s); font-family: ${theme.font.serif}; font-weight: 200; line-height: 1; white-space: nowrap; color: ${r.text}; }
   .recap-words li.first { color: ${r.accent}; letter-spacing: -0.5cqw; }
-  .recap-foot { position: absolute; left: 8.1cqw; right: 8.1cqw; bottom: 8.1cqw; display: flex; justify-content: space-between; align-items: baseline; }
+  .recap-foot { position: absolute; left: 8.1cqw; right: 8.1cqw; bottom: 24cqw; display: flex; justify-content: space-between; align-items: baseline; }
   .recap-logo { font-family: ${theme.font.serif}; font-weight: 700; letter-spacing: 0.9cqw; font-size: 3.1cqw; color: ${r.text}; }
   .recap-date { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 2.6cqw; letter-spacing: 0.2cqw; color: ${r.textMuted}; }
+  .recap-more { position: absolute; left: 0; right: 0; bottom: 3.5cqw; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 13px; color: ${r.textMuted}; }
+  .recap-more span { font-size: 16px; animation: recap-bob 1.8s ease-in-out infinite; }
+  @keyframes recap-bob { 50% { transform: translateY(4px); } }
+
+  /* 한 달 요약 */
+  .recap-dash { display: flex; flex-direction: column; gap: 32px; padding: 56px 24px 72px; }
+  .recap-dash-eyebrow { margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 30px; color: ${r.text}; }
+  .recap-lead { margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: 19px; line-height: 1.7; color: ${r.text}; }
+  .recap-lead strong { color: ${r.accent}; font-weight: 600; }
+  .recap-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid ${r.panelLine}; border-bottom: 1px solid ${r.panelLine}; }
+  .recap-stats > div { padding: 16px 0; }
+  .recap-stats > div + div { padding-left: 16px; border-left: 1px solid ${r.panelLine}; }
+  .recap-stats dt { font-size: 12px; color: ${r.textMuted}; }
+  .recap-stats dd { margin: 6px 0 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 38px; line-height: 1; color: ${r.text}; }
+  .recap-block { display: flex; flex-direction: column; gap: 14px; }
+  .recap-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: ${r.textMuted}; }
+  .recap-strip { display: flex; align-items: flex-end; gap: 14px; margin: 0; padding: 4px 2px 12px; list-style: none; overflow-x: auto; }
+  .recap-strip li { flex: none; }
+  .recap-strip a { display: block; }
+  .recap-piece { display: block; height: 96px; width: auto; max-width: 160px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
+  .recap-strip li:nth-child(even) .recap-piece { height: 76px; }
+  .recap-strip a:hover .recap-piece { transform: translateY(-3px); }
+  .recap-cols { display: grid; gap: 32px; }
+  .recap-bars { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .recap-bars li { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 12px; font-family: ${theme.font.serif}; font-size: 16px; }
+  .recap-bar { height: 4px; border-radius: 2px; background: rgba(238, 231, 220, 0.1); overflow: hidden; }
+  .recap-bar i { display: block; height: 100%; border-radius: 2px; background: rgba(238, 231, 220, 0.75); }
+  .recap-bars li:first-child .recap-bar i { background: ${r.accent}; }
+  .recap-artist { margin: 0; font-family: ${theme.font.serif}; font-weight: 200; font-size: 30px; line-height: 1.2; color: ${r.accent}; }
+  .recap-sub { margin: 0; font-size: 14px; color: ${r.textMuted}; }
+  .recap-sub a.plain { color: ${r.text}; }
+
+  @media (min-width: 900px) {
+    .recap-overlay { padding: 24px; }
+    .recap-sheet { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(1240px, 100%); height: min(820px, calc(100svh - 48px));
+      overflow: hidden; border-radius: 20px; border: 1px solid rgba(238, 231, 220, 0.12); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+    .recap-glow, .recap-shade { position: absolute; }
+    .recap-close { position: absolute; }
+    .recap-hero { height: 100%; min-height: 0; border-right: 1px solid rgba(238, 231, 220, 0.1); }
+    .recap-month { top: 9cqw; font-size: 12cqw; }
+    .recap-title { top: 22.5cqw; font-size: 3.8cqw; }
+    .recap-words li { left: var(--l2); top: var(--t2); font-size: var(--s2); }
+    .recap-foot { bottom: 7cqw; }
+    .recap-more { display: none; }
+    .recap-dash { overflow-y: auto; padding: 64px 56px 56px; gap: 34px; justify-content: center; }
+    .recap-lead { font-size: 22px; }
+    .recap-cols { grid-template-columns: 1.2fr 1fr; gap: 40px; }
+    .recap-strip { flex-wrap: wrap; overflow: visible; row-gap: 18px; }
+    .recap-piece { height: 100px; } .recap-strip li:nth-child(even) .recap-piece { height: 80px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .recap-overlay { animation: none; } .recap-more span { animation: none; } }
   .hall-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
   @media (prefers-reduced-motion: reduce) { .recap-overlay { animation: none; } }
 

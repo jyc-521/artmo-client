@@ -36,6 +36,7 @@ export default function MyPage() {
   // 이번 달 리캡: 마이페이지에 들어오면 먼저 열리고, 닫으면 평소 마이페이지. 위쪽 버튼으로 다시 열 수 있다.
   const recs = useQuery({ queryKey: ['my-recommendations'], queryFn: recommendationService.mine });
   const recap = useMemo(() => monthRecap(recs.data), [recs.data]);
+  const savedQ = useQuery({ queryKey: ['saved'], queryFn: artworkService.saved });
   const [recapOpen, setRecapOpen] = useState(() => sessionStorage.getItem(RECAP_SEEN) !== recapKey());
   const closeRecap = useCallback(() => {
     setRecapOpen(false);
@@ -48,7 +49,7 @@ export default function MyPage() {
           {recap.size >= RECAP_MIN && <button type="button" className="glass-btn ghost" onClick={() => setRecapOpen(true)}>{recap.month} 리캡</button>}
           <Link to="/" className="glass-btn ghost plain">새 기분 쓰기</Link>
         </span>} />
-      {recapOpen && recap.size >= RECAP_MIN && <Recap data={recap} onClose={closeRecap} />}
+      {recapOpen && recap.size >= RECAP_MIN && <Recap data={recap} name={user?.name ?? ''} saved={savedQ.data?.length} onClose={closeRecap} />}
       <div className="hall-tabs" role="tablist" aria-label="마이페이지 메뉴">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" className="tab" aria-selected={tab === t.key}

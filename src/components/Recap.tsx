@@ -1,45 +1,98 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
-import { RECAP_SLOTS as SLOTS, type MonthRecap } from '../utils/recap';
+import { Link } from 'react-router-dom';
+import ArtworkImage from './ArtworkImage';
+import { RECAP_SLOTS, RECAP_SLOTS_PC, type MonthRecap } from '../utils/recap';
 
-// 월간 리캡: 이번 달 가장 많이 나온 감정을 글자 크기로 흩뿌린 한 장(9:16). 계산은 utils/recap.ts
-export default function Recap({ data, onClose }: { data: MonthRecap; onClose: () => void }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+// 월간 리캡. 모바일: 첫 화면은 감정 판, 아래로 내리면 한 달 요약. PC: 왼쪽 감정 판, 오른쪽 요약. 계산은 utils/recap.ts
+export default function Recap({ data, name, saved, onClose }: { data: MonthRecap; name: string; saved?: number; onClose: () => void }) {
+  const sheetRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    cardRef.current?.focus();
+    sheetRef.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
   }, [onClose]);
-  const glow = useMemo(() => (data.art?.imageUrl ? { backgroundImage: `url("${data.art.imageUrl}")` } : undefined), [data.art]);
+
+  const glow = data.art?.imageUrl ? { backgroundImage: `url("${data.art.imageUrl}")` } : undefined;
+  const top3 = data.tagCounts.slice(0, 3);
+  const max = top3[0]?.[1] ?? 1;
+  const monthKo = `${Number(data.mm)}월`;
 
   return createPortal(
-    <div className="recap-overlay" role="dialog" aria-modal="true" aria-label={`${data.month} 감정 리캡`} onClick={onClose}>
-      <div ref={cardRef} tabIndex={-1} className="recap-card" onClick={(e) => e.stopPropagation()}>
+    <div className="recap-overlay" role="dialog" aria-modal="true" aria-label={`${data.month} 리캡`} onClick={onClose}>
+      <div ref={sheetRef} tabIndex={-1} className="recap-sheet" onClick={(e) => e.stopPropagation()}>
         <div className="recap-glow" style={glow} aria-hidden="true" />
         <div className="recap-shade" aria-hidden="true" />
         <button type="button" className="recap-close" aria-label="리캡 닫기" onClick={onClose}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
-        <p className="recap-month">{data.month}</p>
-        <h2 className="recap-title">이번 달 가장 많이 머문 감정</h2>
-        <ol className="recap-words">
-          {data.words.map((w, i) => {
-            const slot = SLOTS[i];
-            if (!slot) return null;
-            return (
-              <li key={w} className={i === 0 ? 'first' : undefined} style={{ left: `${slot.left}%`, top: `${slot.top}%`, fontSize: `${slot.size}cqw` }}>
-                <span className="sr-only">{i + 1}위 </span>{w}
-              </li>
-            );
-          })}
-        </ol>
-        <div className="recap-foot">
-          <span className="recap-logo">ARTMO</span>
-          <span className="recap-date">artmo · {data.year}.{data.mm}</span>
-        </div>
+
+        {/* 감정 판 */}
+        <section className="recap-hero" aria-label="이번 달 가장 많이 머문 감정">
+          <p className="recap-month">{data.month}</p>
+          <h2 className="recap-title">이번 달 가장 많이 머문 감정</h2>
+          <ol className="recap-words">
+            {data.words.map((w, i) => {
+              const m = RECAP_SLOTS[i];
+              const d = RECAP_SLOTS_PC[i];
+              if (!m || !d) return null;
+              const style = { '--l': `${m.left}%`, '--t': `${m.top}%`, '--s': `${m.size}cqw`, '--l2': `${d.left}%`, '--t2': `${d.top}%`, '--s2': `${d.size}cqw` } as CSSProperties;
+              return <li key={w} className={i === 0 ? 'first' : undefined} style={style}><span className="sr-only">{i + 1}위 </span>{w}</li>;
+            })}
+          </ol>
+          <div className="recap-foot">
+            <span className="recap-logo">ARTMO</span>
+            <span className="recap-date">artmo · {data.year}.{data.mm}</span>
+          </div>
+          <p className="recap-more" aria-hidden="true">아래로 내려 한 달 돌아보기<span>↓</span></p>
+        </section>
+
+        {/* 한 달 요약 */}
+        <section className="recap-dash" aria-label={`${monthKo} 돌아보기`}>
+          <p className="recap-dash-eyebrow">{monthKo} 돌아보기</p>
+          <p className="recap-lead">
+            {name}님은 {data.days}일 동안 기분 {data.size}개를 남기고 작품 {data.artworks.length}점을 만났어요.
+            {data.words[0] && <> 가장 오래 머문 감정은 <strong>#{data.words[0]}</strong>이에요.</>}
+          </p>
+
+          <dl className="recap-stats">
+            <div><dt>남긴 기분</dt><dd>{data.size}</dd></div>
+            <div><dt>만난 작품</dt><dd>{data.artworks.length}</dd></div>
+            <div><dt>저장한 작품</dt><dd>{saved ?? '–'}</dd></div>
+          </dl>
+
+          {data.artworks.length > 0 && (
+            <div className="recap-block">
+              <h3 className="recap-label">이번 달 만난 작품</h3>
+              <ul className="recap-strip">
+                {data.artworks.slice(0, 8).map((a) => (
+                  <li key={a.id}><Link to={`/artworks/${a.id}`} onClick={onClose} aria-label={`${a.title} 자세히 보기`}><ArtworkImage artwork={a} className="recap-piece" /></Link></li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="recap-cols">
+            <div className="recap-block">
+              <h3 className="recap-label">가장 자주 느낀 감정</h3>
+              <ol className="recap-bars">
+                {top3.map(([tag, n]) => (
+                  <li key={tag}><span>#{tag}</span><span className="recap-bar"><i style={{ width: `${(n / max) * 100}%` }} /></span></li>
+                ))}
+              </ol>
+            </div>
+            {data.artist && (
+              <div className="recap-block">
+                <h3 className="recap-label">가장 자주 만난 작가</h3>
+                <p className="recap-artist">{data.artist.name}</p>
+                <p className="recap-sub">{data.artist.count}번 만났어요 · <Link to="/artworks" onClick={onClose} className="plain">갤러리에서 더 보기</Link></p>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
     </div>,
     document.body,
