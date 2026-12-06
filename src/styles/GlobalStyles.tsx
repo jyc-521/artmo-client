@@ -317,7 +317,8 @@ const styles = css`
     background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(31, 27, 23, 0.92) 22%, rgba(31, 27, 23, 0.94) 72%, rgba(20, 17, 14, 0.35)); }
   .recap-close { position: absolute; top: 3.5cqw; right: 3.5cqw; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
     border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; }
-  .recap-close:focus-visible { outline: 2px solid rgba(238, 231, 220, 0.6); outline-offset: 2px; }
+  body.room .recap-close:focus-visible { outline: 2px solid rgba(238, 231, 220, 0.6); outline-offset: 2px; }
+  .recap-card:focus { outline: none; }
   .recap-close svg { width: 18px; height: 18px; fill: none; stroke: ${r.text}; stroke-width: 1.8; stroke-linecap: round; }
   .recap-month { position: absolute; left: 8.1cqw; top: 8.9cqw; margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-weight: 400;
     font-size: 13.9cqw; line-height: 0.9; letter-spacing: -0.2cqw; color: ${r.text}; }
