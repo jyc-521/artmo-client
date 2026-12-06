@@ -31,6 +31,8 @@ export default function HomePage() {
         return;
       }
       queryClient.setQueryData(['recommendation', result.id], result);
+      // 도움받을 곳 안내는 만든 사람의 이번 화면에만 보인다(저장·공유 링크에는 없음)
+      if (result.support) queryClient.setQueryData(['support', result.id], result.support);
       // 전시실로 들어가듯 조명이 어두워진 뒤 결과 화면으로 넘어간다.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce) {

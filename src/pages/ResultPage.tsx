@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { SupportInfo } from '../types';
 import { toast } from 'react-toastify';
 import { recommendationService } from '../services/recommendationApi';
 import { artworkService } from '../services/artworkApi';
@@ -26,6 +27,7 @@ export default function ResultPage() {
     document.body.classList.add('room');
     return () => document.body.classList.remove('room');
   }, []);
+  const support = useQueryClient().getQueryData<SupportInfo>(['support', id]);
   const query = useQuery({ queryKey: ['recommendation', id], queryFn: () => recommendationService.get(id), enabled: Boolean(id) });
   const artworkId = query.data?.artwork?.id;
   // 작품 색을 배경에 번지게 하는 잔광. 실패하면 그냥 어두운 배경으로 둔다.
@@ -106,6 +108,25 @@ export default function ResultPage() {
           </div>
           {/* 해석을 큰따옴표로 크게. 사용자가 쓴 문장은 본인에게만 작게 보여 준다(링크로 본 사람에겐 숨김). */}
           <p className="quote museum-quote"><span className="qmark">“</span>{rec.interpretation}<span className="qmark">”</span></p>
+          {support && (
+            <div className="support-note" role="note">
+              <span>{support.message}</span>
+              <ul className="support-list">
+                {support.resources.map((r) => {
+                  const isWeb = r.contact.startsWith('https://');
+                  const href = isWeb ? r.contact : `tel:${r.contact.replace(/[^0-9]/g, '')}`;
+                  return (
+                    <li key={r.name}>
+                      <a href={href} target={isWeb ? '_blank' : undefined} rel={isWeb ? 'noopener noreferrer' : undefined}>
+                        {r.name} {isWeb ? '' : r.contact}
+                      </a>
+                      <span className="muted"> · {r.detail}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
           {rec.isMine && <p className="my-sentence"><span>내가 남긴 문장</span>{rec.inputText}</p>}
           <p className="companion">
             <span className="companion-label">지금 같이 있으면 좋은 사람</span>

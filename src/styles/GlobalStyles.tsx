@@ -59,6 +59,9 @@ const styles = css`
   .field-help { display: flex; justify-content: space-between; font-size: 13px; color: ${c.textMuted}; }
 
   .notice { background: ${c.surfaceMuted}; border-radius: ${theme.radius.md}; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .support-note { margin-top: 20px; padding-top: 16px; border-top: 1px solid ${c.line}; font-size: 14px; color: ${c.textMuted}; }
+  .support-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+  .support-list a { color: ${c.accent}; text-decoration: underline; text-underline-offset: 3px; }
   .tag { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border: 1px solid ${c.line}; border-radius: ${theme.radius.pill}; font-size: 13px; background: ${c.surface}; color: ${c.text}; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
@@ -546,6 +549,10 @@ const styles = css`
   .sp-consent input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: #E9E1D4; }
   .sp-submit { min-height: 54px; font-size: 16px; }
 
+  /* 위기 신호 문장: 해석 아래 조용히 도움받을 곳(만든 사람 화면에만) */
+  body.room .support-note { margin-top: 4px; padding-top: 14px; border-top: 1px solid ${r.panelLine}; color: ${r.textMuted}; font-size: 14px; line-height: 1.6; }
+  body.room .support-list a { color: ${r.text}; }
+  body.room .support-list .muted { color: ${r.textMuted}; }
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
   .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }
