@@ -585,6 +585,28 @@ const styles = css`
   /* 관리자 표 */
   .hall table { color: ${r.text}; }
   .user-table td { vertical-align: middle; }
+  /* 내 정보: PC는 왼쪽 계정·오른쪽 문의하기, 모바일은 위아래 */
+  .account-grid { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .account-grid { grid-template-columns: minmax(0, 480px) minmax(0, 480px); gap: 48px; align-items: start; } }
+  .inquiry-input { min-height: calc(1.6em * 3 + 24px); max-height: calc(1.6em * 6 + 24px); field-sizing: content; resize: vertical; line-height: 1.6; }
+  .inquiry-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .inquiry-foot .field-error { margin: 0; }
+  /* 관리자 표: 모바일에서는 한 줄을 카드처럼 세로로 쌓는다 */
+  @media (max-width: 699px) {
+    .stack-table thead { display: none; }
+    .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
+    .stack-table tr { padding: 14px 0; border-bottom: 1px solid ${r.line}; }
+    .stack-table td { border: 0 !important; padding: 3px 0 !important; font-size: 14px; }
+    .stack-table td[data-label]::before { content: attr(data-label); display: inline-block; min-width: 72px; margin-right: 8px; font-size: 12px; color: ${r.textMuted}; }
+    .stack-table td:last-child { padding-top: 10px !important; }
+  }
+  /* 관리자 문의 목록 */
+  .inquiry-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .inquiry-item { display: grid; gap: 8px; padding: 16px; border-radius: 12px; border: 1px solid ${r.line}; background: rgba(255, 255, 255, 0.03); }
+  .inquiry-item p { margin: 0; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+  .inquiry-item.done { opacity: 0.6; }
+  .inquiry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 13px; color: ${r.textMuted}; }
+  .inquiry-meta .glass-btn { margin-left: auto; }
   .user-name { display: block; font-weight: 600; }
   .user-uuid { display: block; margin-top: 2px; font-size: 12px; color: ${r.textMuted}; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .role-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; border: 1px solid rgba(238, 231, 220, 0.25); color: ${r.textMuted}; }

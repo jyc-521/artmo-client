@@ -86,3 +86,13 @@ export interface SupportResource {
   contact: string;
   detail: string;
 }
+
+export interface Inquiry {
+  id: number;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  message: string;
+  status: 'open' | 'done';
+  createdAt: string;
+}

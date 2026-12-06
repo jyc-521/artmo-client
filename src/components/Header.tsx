@@ -18,6 +18,7 @@ export default function Header() {
         </nav>
         {/* 모바일 머리글: 마이페이지 + (로그인 전이면) 로그인 */}
         <div className="header-mobile">
+          {isAdmin && <NavLink to="/admin" className="header-my">관리자</NavLink>}
           <NavLink to="/me" className="header-my">마이페이지</NavLink>
           {!isAuthenticated && <Link to="/login" className="login-pill">로그인</Link>}
         </div>

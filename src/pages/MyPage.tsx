@@ -10,7 +10,8 @@ import { useAuth } from '../contexts/AuthContext';
 import ArtworkTile from '../components/ArtworkTile';
 import ArtworkImage from '../components/ArtworkImage';
 import Loading from '../components/Loading';
-import { messageOf } from '../utils/errorMessage';
+import { messageOf, statusOf } from '../utils/errorMessage';
+import { inquiryService } from '../services/inquiryApi';
 import HallHeader from '../components/HallHeader';
 import { useRoom } from '../hooks/useRoom';
 import Recap from '../components/Recap';
@@ -128,7 +129,8 @@ function Account() {
     onError: (e) => toast.error(messageOf(e)),
   });
   return (
-    <div className="stack" style={{ maxWidth: 480 }}>
+    <div className="account-grid">
+    <div className="stack">
       <div className="stack tight">
         <strong style={{ fontSize: 18 }}>{user?.name || '이름 없음'}</strong>
         <p className="muted" style={{ margin: 0, fontSize: 14 }}>{user?.email || '이메일 없음'} · {user?.provider} 로그인</p>
@@ -147,5 +149,44 @@ function Account() {
         )}
       </div>
     </div>
+    <InquiryForm />
+    </div>
+  );
+}
+
+const INQUIRY_MAX = 1000;
+
+// 문의하기: PC는 내 정보 오른쪽, 모바일은 아래. 작성자는 서버가 로그인 정보로 정한다.
+function InquiryForm() {
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const send = useMutation({
+    mutationFn: (text: string) => inquiryService.create(text),
+    onSuccess: () => { setMessage(''); toast.success('문의를 보냈어요. 소중한 의견 고마워요.'); },
+    onError: (e) => {
+      if (statusOf(e) === 400) setError(messageOf(e));
+      else toast.error(messageOf(e));
+    },
+  });
+  const length = message.trim().length;
+  return (
+    <form className="card stack tight inquiry-card" noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        setError('');
+        if (!length) { setError('문의 내용을 적어 주세요.'); return; }
+        send.mutate(message.trim());
+      }}>
+      <strong>문의하기</strong>
+      <label htmlFor="inquiry" className="sr-only">문의 내용</label>
+      <textarea id="inquiry" className="input inquiry-input" rows={3} maxLength={INQUIRY_MAX} value={message}
+        placeholder="개선사항이나 기타 문의사항 적어주시면 감사하겠습니다."
+        aria-describedby="inquiry-help" aria-invalid={Boolean(error)}
+        onChange={(e) => { setMessage(e.target.value); setError(''); }} />
+      <div className="inquiry-foot">
+        <span id="inquiry-help" className={error ? 'field-error' : 'muted'} role={error ? 'alert' : undefined}>{error || `${length} / ${INQUIRY_MAX}`}</span>
+        <button type="submit" className="glass-btn small" disabled={send.isPending || !length}>{send.isPending ? '보내는 중…' : '보내기'}</button>
+      </div>
+    </form>
   );
 }
