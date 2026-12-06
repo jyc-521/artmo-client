@@ -2,10 +2,10 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import ArtworkImage from './ArtworkImage';
-import { RECAP_SLOTS, RECAP_SLOTS_PC, type MonthRecap } from '../utils/recap';
+import { RECAP_SLOTS, RECAP_SLOTS_PC, RECAP_WORKS_MAX, type MonthRecap } from '../utils/recap';
 
 // 월간 리캡. 모바일: 첫 화면은 감정 판, 아래로 내리면 한 달 요약. PC: 왼쪽 감정 판, 오른쪽 요약. 계산은 utils/recap.ts
-export default function Recap({ data, name, saved, onClose }: { data: MonthRecap; name: string; saved?: number; onClose: () => void }) {
+export default function Recap({ data, name, saved, onClose, onSeeAll }: { data: MonthRecap; name: string; saved?: number; onClose: () => void; onSeeAll: () => void }) {
   const sheetRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     sheetRef.current?.focus();
@@ -31,9 +31,9 @@ export default function Recap({ data, name, saved, onClose }: { data: MonthRecap
         </button>
 
         {/* 감정 판 */}
-        <section className="recap-hero" aria-label="이번 달 가장 많이 머문 감정">
+        <section className="recap-hero" aria-label="지난달 가장 많이 머문 감정">
           <p className="recap-month">{data.month}</p>
-          <h2 className="recap-title">이번 달 가장 많이 머문 감정</h2>
+          <h2 className="recap-title">지난달 가장 많이 머문 감정</h2>
           <ol className="recap-words">
             {data.words.map((w, i) => {
               const m = RECAP_SLOTS[i];
@@ -66,11 +66,19 @@ export default function Recap({ data, name, saved, onClose }: { data: MonthRecap
 
           {data.artworks.length > 0 && (
             <div className="recap-block">
-              <h3 className="recap-label">이번 달 만난 작품</h3>
+              <h3 className="recap-label">지난달 만난 작품</h3>
               <ul className="recap-strip">
-                {data.artworks.slice(0, 8).map((a) => (
+                {data.artworks.slice(0, RECAP_WORKS_MAX).map((a) => (
                   <li key={a.id}><Link to={`/artworks/${a.id}`} onClick={onClose} aria-label={`${a.title} 자세히 보기`}><ArtworkImage artwork={a} className="recap-piece" /></Link></li>
                 ))}
+                {data.artworks.length > RECAP_WORKS_MAX && (
+                  <li>
+                    <button type="button" className="recap-more-works" onClick={onSeeAll}
+                      aria-label={`나머지 ${data.artworks.length - RECAP_WORKS_MAX}점은 추천 기록에서 보기`}>
+                      <span aria-hidden="true">…</span><small>+{data.artworks.length - RECAP_WORKS_MAX}</small>
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           )}

@@ -14,7 +14,7 @@ import { messageOf } from '../utils/errorMessage';
 import HallHeader from '../components/HallHeader';
 import { useRoom } from '../hooks/useRoom';
 import Recap from '../components/Recap';
-import { monthRecap, RECAP_MIN } from '../utils/recap';
+import { monthRecap, recapMonth, RECAP_MIN } from '../utils/recap';
 
 const TABS = [
   { key: 'history', label: '추천 기록' },
@@ -24,7 +24,7 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]['key'];
 const RECAP_SEEN = 'artmo-recap-seen';
-const recapKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}`; };
+const recapKey = () => { const d = recapMonth(); return `${d.getFullYear()}-${d.getMonth() + 1}`; };
 
 const STATUS = { pending: '심사 중', approved: '승인됨', rejected: '거절됨' } as const;
 
@@ -33,7 +33,7 @@ export default function MyPage() {
   const tab = (TABS.find((t) => t.key === params.get('tab'))?.key ?? 'history') as Tab;
   const { user } = useAuth();
   useRoom();
-  // 이번 달 리캡: 마이페이지에 들어오면 먼저 열리고, 닫으면 평소 마이페이지. 위쪽 버튼으로 다시 열 수 있다.
+  // 지난달 리캡: 마이페이지에 들어오면 먼저 열리고, 닫으면 평소 마이페이지. 위쪽 버튼으로 다시 열 수 있다.
   const recs = useQuery({ queryKey: ['my-recommendations'], queryFn: recommendationService.mine });
   const recap = useMemo(() => monthRecap(recs.data), [recs.data]);
   const savedQ = useQuery({ queryKey: ['saved'], queryFn: artworkService.saved });
@@ -49,7 +49,10 @@ export default function MyPage() {
           {recap.size >= RECAP_MIN && <button type="button" className="glass-btn ghost" onClick={() => setRecapOpen(true)}>{recap.month} 리캡</button>}
           <Link to="/" className="glass-btn ghost plain">새 기분 쓰기</Link>
         </span>} />
-      {recapOpen && recap.size >= RECAP_MIN && <Recap data={recap} name={user?.name ?? ''} saved={savedQ.data?.length} onClose={closeRecap} />}
+      {recapOpen && recap.size >= RECAP_MIN && (
+        <Recap data={recap} name={user?.name ?? ''} saved={savedQ.data?.length} onClose={closeRecap}
+          onSeeAll={() => { closeRecap(); setParams({ tab: 'history' }, { replace: true }); }} />
+      )}
       <div className="hall-tabs" role="tablist" aria-label="마이페이지 메뉴">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" className="tab" aria-selected={tab === t.key}

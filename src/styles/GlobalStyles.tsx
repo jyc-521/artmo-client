@@ -346,11 +346,17 @@ const styles = css`
   .recap-stats dd { margin: 6px 0 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 38px; line-height: 1; color: ${r.text}; }
   .recap-block { display: flex; flex-direction: column; gap: 14px; }
   .recap-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: ${r.textMuted}; }
-  .recap-strip { display: flex; align-items: flex-end; gap: 14px; margin: 0; padding: 4px 2px 12px; list-style: none; overflow-x: auto; }
+  .recap-strip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 12px; margin: 0; padding: 4px 2px 12px; list-style: none; }
   .recap-strip li { flex: none; }
   .recap-strip a { display: block; }
-  .recap-piece { display: block; height: 96px; width: auto; max-width: 160px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
-  .recap-strip li:nth-child(even) .recap-piece { height: 76px; }
+  .recap-piece { display: block; height: 80px; width: auto; max-width: 128px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
+  .recap-strip li:nth-child(even) .recap-piece { height: 64px; }
+  .recap-more-works { height: 64px; width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border-radius: 6px; border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.05); color: ${r.text}; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background 0.2s ease; }
+  .recap-more-works span { font-size: 22px; line-height: 1; letter-spacing: 2px; }
+  .recap-more-works small { font-size: 12px; color: ${r.textMuted}; }
+  .recap-more-works:hover { background: rgba(255, 255, 255, 0.1); }
   .recap-strip a:hover .recap-piece { transform: translateY(-3px); }
   .recap-cols { display: grid; gap: 32px; }
   .recap-bars { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
@@ -379,6 +385,7 @@ const styles = css`
     .recap-cols { grid-template-columns: 1.2fr 1fr; gap: 40px; }
     .recap-strip { flex-wrap: wrap; overflow: visible; row-gap: 18px; }
     .recap-piece { height: 100px; } .recap-strip li:nth-child(even) .recap-piece { height: 80px; }
+    .recap-more-works { height: 80px; }
   }
   @media (prefers-reduced-motion: reduce) { .recap-overlay { animation: none; } .recap-more span { animation: none; } }
   .hall-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }

@@ -28,9 +28,16 @@ export const RECAP_SLOTS = [
   { left: 70.4, top: 75.0, size: 7.0 },
 ];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-export const RECAP_MIN = 3; // 이번 달 기분이 이 개수 이상일 때만 리캡을 연다
+export const RECAP_MIN = 3; // 지난달 기분이 이 개수 이상일 때만 리캡을 연다
+export const RECAP_WORKS_MAX = 6; // 요약에 거는 작품 수. 넘치면 '…'로 추천 기록에 안내
 
-export function monthRecap(recs: Recommendation[] | undefined, now = new Date()): MonthRecap {
+// 리캡은 지난달을 집계한다(1월이면 작년 12월).
+export function recapMonth(now = new Date()) {
+  return new Date(now.getFullYear(), now.getMonth() - 1, 1);
+}
+
+export function monthRecap(recs: Recommendation[] | undefined, today = new Date()): MonthRecap {
+  const now = recapMonth(today);
   const mine = (recs ?? []).filter((r) => {
     const d = new Date(r.createdAt);
     return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
@@ -42,7 +49,7 @@ export function monthRecap(recs: Recommendation[] | undefined, now = new Date())
   // 1위 감정과 가장 자주 짝지어진 작품 → 배경에 은은하게 번지는 색
   const top = words[0];
   const art = (top ? mine.find((r) => r.artwork && r.emotionTags.includes(top))?.artwork : null) ?? null;
-  // 이번 달 만난 작품(중복 없이, 최근 순)과 가장 자주 만난 작가
+  // 지난달 만난 작품(중복 없이, 최근 순)과 가장 자주 만난 작가
   const artworks = [...new Map(mine.flatMap((r) => (r.artwork ? [[r.artwork.id, r.artwork] as const] : []))).values()];
   const byArtist = new Map<string, number>();
   mine.forEach((r) => { if (r.artwork?.artist) byArtist.set(r.artwork.artist, (byArtist.get(r.artwork.artist) ?? 0) + 1); });
