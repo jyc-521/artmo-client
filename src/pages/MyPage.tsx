@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
@@ -13,6 +13,8 @@ import Loading from '../components/Loading';
 import { messageOf } from '../utils/errorMessage';
 import HallHeader from '../components/HallHeader';
 import { useRoom } from '../hooks/useRoom';
+import Recap from '../components/Recap';
+import { monthRecap, RECAP_MIN } from '../utils/recap';
 
 const TABS = [
   { key: 'history', label: '추천 기록' },
@@ -21,6 +23,9 @@ const TABS = [
   { key: 'account', label: '내 정보' },
 ] as const;
 type Tab = (typeof TABS)[number]['key'];
+const RECAP_SEEN = 'artmo-recap-seen';
+const recapKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}`; };
+
 const STATUS = { pending: '심사 중', approved: '승인됨', rejected: '거절됨' } as const;
 
 export default function MyPage() {
@@ -28,10 +33,22 @@ export default function MyPage() {
   const tab = (TABS.find((t) => t.key === params.get('tab'))?.key ?? 'history') as Tab;
   const { user } = useAuth();
   useRoom();
+  // 이번 달 리캡: 마이페이지에 들어오면 먼저 열리고, 닫으면 평소 마이페이지. 위쪽 버튼으로 다시 열 수 있다.
+  const recs = useQuery({ queryKey: ['my-recommendations'], queryFn: recommendationService.mine });
+  const recap = useMemo(() => monthRecap(recs.data), [recs.data]);
+  const [recapOpen, setRecapOpen] = useState(() => sessionStorage.getItem(RECAP_SEEN) !== recapKey());
+  const closeRecap = useCallback(() => {
+    setRecapOpen(false);
+    try { sessionStorage.setItem(RECAP_SEEN, recapKey()); } catch { /* 저장 못 해도 괜찮다 */ }
+  }, []);
   return (
     <section className="page wide hall stack">
       <HallHeader title={`${user?.name ?? ''}님의 ARTMO`}
-        action={<Link to="/" className="glass-btn ghost plain">새 기분 쓰기</Link>} />
+        action={<span className="hall-actions">
+          {recap.size >= RECAP_MIN && <button type="button" className="glass-btn ghost" onClick={() => setRecapOpen(true)}>{recap.month} 리캡</button>}
+          <Link to="/" className="glass-btn ghost plain">새 기분 쓰기</Link>
+        </span>} />
+      {recapOpen && recap.size >= RECAP_MIN && <Recap data={recap} onClose={closeRecap} />}
       <div className="hall-tabs" role="tablist" aria-label="마이페이지 메뉴">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" className="tab" aria-selected={tab === t.key}

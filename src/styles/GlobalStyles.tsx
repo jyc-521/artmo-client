@@ -304,6 +304,33 @@ const styles = css`
   .hall .status.rejected { color: #E0A59C; border-color: rgba(224, 165, 156, 0.4); }
 
 
+  /* 월간 리캡: 스토리 크기(9:16) 한 장을 화면 가운데에 띄운다. 글자 크기는 카드 폭 기준(cqw) */
+  .recap-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px;
+    background: rgba(10, 9, 8, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: recap-in 0.35s ease both; }
+  @keyframes recap-in { from { opacity: 0; } to { opacity: 1; } }
+  .recap-card { position: relative; container-type: inline-size; isolation: isolate; overflow: hidden;
+    height: min(calc(100svh - 32px), calc((100vw - 32px) * 16 / 9)); aspect-ratio: 9 / 16; border-radius: 18px;
+    background: ${r.wall}; color: ${r.text}; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+  @media (max-width: 599px) { .recap-overlay { padding: 0; } .recap-card { height: 100svh; width: 100vw; aspect-ratio: auto; border-radius: 0; } }
+  .recap-glow { position: absolute; inset: -20%; z-index: -2; background-size: cover; background-position: center; filter: blur(60px) saturate(1.2); opacity: 0.5; }
+  .recap-shade { position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to bottom, rgba(20, 17, 14, 0.15), rgba(31, 27, 23, 0.92) 22%, rgba(31, 27, 23, 0.94) 72%, rgba(20, 17, 14, 0.35)); }
+  .recap-close { position: absolute; top: 3.5cqw; right: 3.5cqw; z-index: 2; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); cursor: pointer; }
+  .recap-close:focus-visible { outline: 2px solid rgba(238, 231, 220, 0.6); outline-offset: 2px; }
+  .recap-close svg { width: 18px; height: 18px; fill: none; stroke: ${r.text}; stroke-width: 1.8; stroke-linecap: round; }
+  .recap-month { position: absolute; left: 8.1cqw; top: 8.9cqw; margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-weight: 400;
+    font-size: 13.9cqw; line-height: 0.9; letter-spacing: -0.2cqw; color: ${r.text}; }
+  .recap-title { position: absolute; left: 8.1cqw; top: 25.5cqw; margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: 4.4cqw; color: #C9C0B4; }
+  .recap-words { margin: 0; padding: 0; list-style: none; }
+  .recap-words li { position: absolute; font-family: ${theme.font.serif}; font-weight: 200; line-height: 1; white-space: nowrap; color: ${r.text}; }
+  .recap-words li.first { color: ${r.accent}; letter-spacing: -0.5cqw; }
+  .recap-foot { position: absolute; left: 8.1cqw; right: 8.1cqw; bottom: 8.1cqw; display: flex; justify-content: space-between; align-items: baseline; }
+  .recap-logo { font-family: ${theme.font.serif}; font-weight: 700; letter-spacing: 0.9cqw; font-size: 3.1cqw; color: ${r.text}; }
+  .recap-date { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 2.6cqw; letter-spacing: 0.2cqw; color: ${r.textMuted}; }
+  .hall-actions { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+  @media (prefers-reduced-motion: reduce) { .recap-overlay { animation: none; } }
+
   /* 로그인·회원가입·404: 홈 전시실 사진을 화면 가득 깔고, 벽 위에 반투명 판 */
   .hall.auth-room { flex: 1; display: grid; place-items: center; min-height: max(560px, calc(100svh - 125px)); padding: 48px 20px 96px;
     background: linear-gradient(rgba(20, 17, 14, 0.55), rgba(20, 17, 14, 0.7)), url(/home-bg-m.webp) center top / cover no-repeat, ${r.wall}; }
