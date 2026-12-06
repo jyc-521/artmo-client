@@ -372,6 +372,15 @@ const styles = css`
   .glass-btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .review-badge { align-self: flex-start; margin-top: 12px; padding: 6px 14px; border-radius: 10px; font-size: 13px; border: 1px solid rgba(238, 231, 220, 0.18); color: ${r.textMuted}; }
   .review-badge.approved { color: #E9E1D4; background: rgba(233, 225, 212, 0.1); }
+
+  /* 404: 로그인과 같은 반투명 블러 판 */
+  .auth-panel.nf { align-items: center; text-align: center; gap: 14px; padding: 44px 32px 36px; }
+  .nf-code { margin: 0; font-family: ${theme.font.serif}; font-size: 88px; font-weight: 400; line-height: 1; letter-spacing: 6px; color: ${r.text}; opacity: 0.9; }
+  .nf-title { margin: 6px 0 0; font-family: ${theme.font.serif}; font-size: 24px; font-weight: 600; color: ${r.text}; }
+  .nf-desc { margin: 0; font-size: 15px; color: ${r.textMuted}; }
+  .nf-actions { display: flex; gap: 10px; width: 100%; margin-top: 18px; }
+  .nf-actions .glass-btn { flex: 1; min-width: 0; }
+  .hall a.glass-btn:not(.ghost) { color: #1F1B17; }
   /* 작품 상세: 갤러리에서 이어지는 전시 벽 */
   .hall.detail { padding-top: 32px; }
   .museum-name { margin: 4px 0 0; font-family: ${theme.font.serif}; font-size: 20px; font-weight: 600; letter-spacing: 0.3px; color: #FFFFFF; }
