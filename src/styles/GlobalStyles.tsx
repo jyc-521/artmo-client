@@ -48,7 +48,7 @@ const styles = css`
   .btn.secondary:hover { color: ${c.accent}; background: ${c.surfaceMuted}; filter: none; }
   .btn.ghost { background: transparent; border-color: transparent; color: ${c.text}; padding: 0 8px; }
   .btn.ghost:hover { color: ${c.accent}; filter: none; }
-  .btn.small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .btn.small { min-height: 44px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
   .glass-btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
   .btn.danger { background: ${c.danger}; border-color: ${c.danger}; }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
@@ -307,6 +307,18 @@ const styles = css`
   .record { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: center; padding: 14px 18px 14px 14px; text-decoration: none; color: ${r.text};
     background: ${r.panel}; border: 1px solid ${r.panelLine}; border-radius: ${theme.radius.md}; transition: border-color 0.2s ease, background 0.2s ease; }
   body.room .record { color: ${r.text}; }
+  .record-item { position: relative; }
+  .record-item .record { padding-right: 84px; }
+  .record-item.asking .record { padding-right: 180px; }
+  .record-actions { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); display: flex; gap: 6px; }
+  .record-del { min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: ${r.textMuted}; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .record-del:hover { color: ${r.text}; border-color: ${r.line}; }
+  @media (max-width: 599px) {
+    .record-item .record, .record-item.asking .record { padding-right: 60px; }
+    .record-actions { right: 8px; }
+    .record-item.asking .record-actions { position: static; transform: none; justify-content: flex-end; margin-top: 8px; }
+  }
+  .record-del.danger { color: #F0A49A; border-color: rgba(240, 164, 154, 0.45); }
   .record:hover { border-color: ${r.accentSoft}; background: rgba(238, 231, 220, 0.06); }
   .record-img { width: 64px; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5); }
   .record-text { font-family: ${theme.font.serif}; font-weight: 600; line-height: 1.5; }
@@ -587,7 +599,8 @@ const styles = css`
   .user-table td { vertical-align: middle; }
   /* 내 정보: PC는 왼쪽 계정·오른쪽 문의하기, 모바일은 위아래 */
   .account-grid { display: grid; gap: 28px; }
-  @media (min-width: 900px) { .account-grid { grid-template-columns: minmax(0, 480px) minmax(0, 480px); gap: 48px; align-items: start; } }
+  @media (min-width: 900px) { .account-grid { grid-template-columns: minmax(0, 480px) minmax(0, 480px); gap: 28px 48px; align-items: start; }
+    .account-grid .account-name { grid-column: 1 / -1; } }
   .inquiry-input { min-height: calc(1.6em * 3 + 24px); max-height: calc(1.6em * 6 + 24px); field-sizing: content; resize: vertical; line-height: 1.6; }
   .inquiry-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
   .inquiry-foot .field-error { margin: 0; }

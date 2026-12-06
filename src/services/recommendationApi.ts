@@ -18,6 +18,9 @@ export const recommendationService = {
     return (await client.get<DataResponse<Recommendation>>(`/api/recommendations/${id}`)).data.data;
   },
   mine: async () => (await authApi.get<DataResponse<Recommendation[]>>('/api/recommendations/me')).data.data,
+  remove: async (id: string) => {
+    await authApi.delete(`/api/recommendations/${id}`);
+  },
   recordShare: async (id: string) => {
     await publicApi.post(`/api/recommendations/${id}/share`);
   },

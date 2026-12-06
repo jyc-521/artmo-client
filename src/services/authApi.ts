@@ -31,7 +31,8 @@ export const authService = {
   providers: async () => (await publicApi.get<DataResponse<ProviderState>>('/api/auth/providers')).data.data,
   updateProfile: async (patch: { name?: string; avatar?: string }) =>
     (await authApi.put<SuccessResponse<AppUser>>('/api/users/profile', patch)).data.data,
-  deactivate: async () => {
+  // 회원 탈퇴(진짜 삭제). 서버가 로그인한 본인 계정만 지운다.
+  withdraw: async () => {
     await authApi.delete('/api/users/account');
   },
   listUsers: async () => (await authApi.get<SuccessResponse<AppUser[]>>('/api/users/all')).data.data,
