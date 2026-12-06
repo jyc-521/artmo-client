@@ -336,18 +336,18 @@ const styles = css`
   @keyframes recap-bob { 50% { transform: translateY(4px); } }
 
   /* 한 달 요약 */
-  .recap-dash { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 3.2svh, 32px); min-height: 100svh;
-    padding: max(64px, 8svh) 24px max(24px, 4svh); scroll-snap-align: start; }
+  .recap-dash { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 4.2svh, 46px); min-height: 100svh;
+    padding: max(60px, 9svh) 24px max(20px, 4svh); scroll-snap-align: start; }
   .recap-dash-eyebrow { margin: 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 28px; color: ${r.text}; }
-  .recap-lead { margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: 17px; line-height: 1.65; color: ${r.text}; }
+  .recap-lead { margin: 0; font-family: ${theme.font.serif}; font-weight: 400; font-size: clamp(16px, 2.2svh, 18px); line-height: 1.7; color: ${r.text}; }
   .recap-lead strong { color: ${r.accent}; font-weight: 600; white-space: nowrap; }
   .recap-sub a { white-space: nowrap; }
   .recap-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid ${r.panelLine}; border-bottom: 1px solid ${r.panelLine}; }
-  .recap-stats > div { padding: 12px 0; }
+  .recap-stats > div { padding: clamp(12px, 2.2svh, 20px) 0; }
   .recap-stats > div + div { padding-left: 16px; border-left: 1px solid ${r.panelLine}; }
   .recap-stats dt { font-size: 12px; color: ${r.textMuted}; }
-  .recap-stats dd { margin: 4px 0 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: 30px; line-height: 1; color: ${r.text}; }
-  .recap-block { display: flex; flex-direction: column; gap: 10px; }
+  .recap-stats dd { margin: 6px 0 0; font-family: 'DM Serif Display', ${theme.font.serif}; font-size: clamp(28px, 4svh, 34px); line-height: 1; color: ${r.text}; }
+  .recap-block { display: flex; flex-direction: column; gap: clamp(10px, 1.8svh, 16px); }
   .recap-label { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: ${r.textMuted}; }
   /* 만난 작품: 모바일은 옆으로 넘기고(아래 흰 스크롤 막대), PC는 상자 안에서 아래로 스크롤 */
   .recap-strip { display: flex; flex-wrap: nowrap; align-items: flex-end; gap: 14px; margin: 0 -24px; padding: 6px 24px 18px; list-style: none;
@@ -361,8 +361,8 @@ const styles = css`
 
   .recap-strip li { flex: none; }
   .recap-strip a { display: block; }
-  .recap-piece { display: block; height: 100px; width: auto; max-width: 164px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
-  .recap-strip li:nth-child(even) .recap-piece { height: 82px; }
+  .recap-piece { display: block; height: clamp(84px, 13.5svh, 128px); width: auto; max-width: 200px; object-fit: cover; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 24px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
+  .recap-strip li:nth-child(even) .recap-piece { height: clamp(68px, 11svh, 104px); }
   .recap-more-works { height: 72px; width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     border-radius: 6px; border: 1px solid rgba(238, 231, 220, 0.2); background: rgba(255, 255, 255, 0.05); color: ${r.text}; cursor: pointer;
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background 0.2s ease; }
@@ -371,15 +371,23 @@ const styles = css`
   .recap-more-works:hover { background: rgba(255, 255, 255, 0.1); }
   .recap-strip a:hover .recap-piece { transform: translateY(-3px); }
   .recap-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .recap-bars { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-  .recap-bars li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; font-family: ${theme.font.serif}; font-size: 14px; }
+  .recap-bars { display: flex; flex-direction: column; gap: clamp(10px, 1.8svh, 16px); margin: 0; padding: 0; list-style: none; }
+  .recap-bars li { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; font-family: ${theme.font.serif}; font-size: 15px; }
   .recap-bar { height: 4px; border-radius: 2px; background: rgba(238, 231, 220, 0.1); overflow: hidden; }
   .recap-bar i { display: block; height: 100%; border-radius: 2px; background: rgba(238, 231, 220, 0.75); }
   .recap-bars li:first-child .recap-bar i { background: ${r.accent}; }
-  .recap-artist { margin: 0; font-family: ${theme.font.serif}; font-weight: 200; font-size: 22px; line-height: 1.25; color: ${r.accent}; word-break: keep-all; }
+  .recap-artist { margin: 0; font-family: ${theme.font.serif}; font-weight: 200; font-size: 24px; line-height: 1.25; color: ${r.accent}; word-break: keep-all; }
   .recap-sub { margin: 0; font-size: 12px; line-height: 1.6; color: ${r.textMuted}; }
   .recap-sub a.plain { color: ${r.text}; }
 
+  /* 작은 휴대폰(세로 720px 이하): 요약이 한 화면에 들어가게 조금 줄인다 */
+  @media (max-width: 899px) and (max-height: 720px) {
+    .recap-dash { padding-top: 56px; }
+    .recap-dash-eyebrow { font-size: 24px; }
+    .recap-lead { font-size: 15px; line-height: 1.6; }
+    .recap-artist { font-size: 20px; }
+    .recap-bars li { font-size: 14px; }
+  }
   @media (min-width: 900px) {
     .recap-overlay { padding: 24px; }
     .recap-sheet { position: relative; inset: auto; overflow: hidden; scroll-snap-type: none; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); width: min(1240px, 100%); height: min(820px, calc(100svh - 48px));
@@ -397,6 +405,7 @@ const styles = css`
     .recap-dash-eyebrow { font-size: 30px; }
     .recap-lead { font-size: 21px; }
     .recap-stats > div { padding: 14px 0; } .recap-stats dd { font-size: 36px; }
+    .recap-dash { padding: 56px 56px 48px; gap: 30px; } .recap-lead { line-height: 1.7; }
     .recap-block { gap: 14px; }
     .recap-bars { gap: 12px; } .recap-bars li { grid-template-columns: 76px 1fr; gap: 12px; font-size: 16px; }
     .recap-artist { font-size: 30px; } .recap-sub { font-size: 14px; }
@@ -409,7 +418,7 @@ const styles = css`
     .recap-strip::-webkit-scrollbar-thumb { background: rgba(238, 231, 220, 0.8); border-radius: 2px; }
     /* 크롬 121+는 scrollbar-color가 있으면 위 모양을 무시하므로, 위 모양을 못 쓰는 브라우저(파이어폭스)에만 준다 */
     @supports not selector(::-webkit-scrollbar) { .recap-strip { scrollbar-width: thin; scrollbar-color: rgba(238, 231, 220, 0.8) rgba(238, 231, 220, 0.12); } }
-    .recap-piece { height: 100px; } .recap-strip li:nth-child(even) .recap-piece { height: 80px; }
+    .recap-piece { height: 100px; max-width: 168px; } .recap-strip li:nth-child(even) .recap-piece { height: 80px; }
     .recap-more-works { height: 80px; }
   }
   @media (prefers-reduced-motion: reduce) { .recap-overlay { animation: none; } .recap-more span { animation: none; } }
