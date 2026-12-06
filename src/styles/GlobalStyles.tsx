@@ -32,7 +32,10 @@ const styles = css`
   .topnav { display: none; gap: 28px; align-items: center; }
   .topnav a { text-decoration: none; color: ${c.text}; padding: 10px 0; }
   .topnav a.active { color: ${c.accent}; font-weight: 600; }
-  @media (min-width: 900px) { .topnav { display: flex; } .header-inner .header-login { display: none; } }
+  @media (min-width: 900px) { .topnav { display: flex; } .header-mobile { display: none !important; } }
+  .header-mobile { display: flex; align-items: center; gap: 14px; }
+  .header-my { text-decoration: none; color: ${c.text}; font-size: 14px; font-weight: 600; padding: 8px 2px; }
+  .header-my.active { color: ${c.accent}; }
 
   .bottomnav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; height: 64px; background: ${c.surface}; border-top: 1px solid ${c.line}; display: grid; grid-template-columns: repeat(3, 1fr); }
   .bottomnav a { display: flex; align-items: center; justify-content: center; text-decoration: none; color: ${c.textMuted}; font-size: 14px; }
@@ -108,7 +111,8 @@ const styles = css`
   body.room :focus-visible { outline-color: ${r.accent}; }
   body.room .muted { color: ${r.textMuted}; }
   body.room .header { background: ${r.bg}; border-bottom-color: ${r.line}; }
-  body.room .logo, body.room .topnav a { color: ${r.text}; }
+  body.room .logo, body.room .topnav a, body.room .header-my { color: ${r.text}; }
+  body.room .header-my.active { color: ${r.accent}; }
   body.room .topnav a.active { color: ${r.accent}; }
   body.room .bottomnav { background: ${r.surface}; border-top-color: ${r.line}; }
   body.room .bottomnav a { color: ${r.textMuted}; }
@@ -151,6 +155,11 @@ const styles = css`
   /* 작품 설명판 */
   .label-meta { font-size: 13px; letter-spacing: 0.3px; }
   .track { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid ${r.accentSoft}; }
+  .track-actions { flex-shrink: 0; display: flex; align-items: center; gap: 4px; }
+  .record-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+    color: ${r.text}; background: rgba(233, 225, 212, 0.08); border: 1px solid rgba(238, 231, 220, 0.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .track .record-link, .track .record-link:hover { color: ${r.text}; }
+  .record-link:hover { background: rgba(233, 225, 212, 0.14); border-color: rgba(238, 231, 220, 0.35); }
   .heart { flex-shrink: 0; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
   .heart svg { fill: none; stroke: ${r.accent}; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transition: fill 0.2s ease, transform 0.2s ease; }
   .heart:hover svg { transform: scale(1.1); }

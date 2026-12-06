@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
+// 마이페이지는 로그인 전에도 보여 준다(누르면 로그인 화면으로 안내). 실제 권한은 서버가 검사한다.
 export default function Header() {
   const { isAuthenticated, isAdmin } = useAuth();
   return (
@@ -12,11 +13,14 @@ export default function Header() {
           <NavLink to="/artworks">갤러리</NavLink>
           <NavLink to="/sponsor">작품 협찬</NavLink>
           {isAdmin && <NavLink to="/admin">관리자</NavLink>}
-          {isAuthenticated
-            ? <NavLink to="/me">마이페이지</NavLink>
-            : <Link to="/login" className="login-pill">로그인</Link>}
+          <NavLink to="/me">마이페이지</NavLink>
+          {!isAuthenticated && <Link to="/login" className="login-pill">로그인</Link>}
         </nav>
-        {!isAuthenticated && <Link to="/login" className="header-login login-pill">로그인</Link>}
+        {/* 모바일 머리글: 마이페이지 + (로그인 전이면) 로그인 */}
+        <div className="header-mobile">
+          <NavLink to="/me" className="header-my">마이페이지</NavLink>
+          {!isAuthenticated && <Link to="/login" className="login-pill">로그인</Link>}
+        </div>
       </div>
     </header>
   );

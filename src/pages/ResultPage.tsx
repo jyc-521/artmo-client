@@ -96,13 +96,22 @@ export default function ResultPage() {
               <span className="muted">{art.artist}{art.year ? ` · ${art.year}` : ''}</span>
               {art.medium && <span className="muted label-meta">{art.medium}</span>}
             </div>
-            <button type="button" className="heart" aria-label="작품 저장" title="작품 저장"
-              onClick={() => (isAuthenticated ? saveArtwork.mutate(art.id) : navigate('/login', { state: { from: `/result/${rec.id}` } }))}
-              disabled={saveArtwork.isPending} aria-pressed={saveArtwork.isSuccess}>
-              <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-              </svg>
-            </button>
+            <div className="track-actions">
+              {/* 나의 기록: 마이페이지 추천 기록으로. 로그인 전이면 로그인 화면이 먼저 나온다. */}
+              <Link to="/me?tab=history" className="record-link" title="마이페이지 추천 기록 보기">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 5h16M4 12h16M4 19h10" />
+                </svg>
+                나의 기록
+              </Link>
+              <button type="button" className="heart" aria-label="작품 저장" title="작품 저장"
+                onClick={() => (isAuthenticated ? saveArtwork.mutate(art.id) : navigate('/login', { state: { from: `/result/${rec.id}` } }))}
+                disabled={saveArtwork.isPending} aria-pressed={saveArtwork.isSuccess}>
+                <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </button>
+            </div>
           </div>
           {/* 해석을 큰따옴표로 크게. 사용자가 쓴 문장은 본인에게만 작게 보여 준다(링크로 본 사람에겐 숨김). */}
           <p className="quote museum-quote"><span className="qmark">“</span>{rec.interpretation}<span className="qmark">”</span></p>

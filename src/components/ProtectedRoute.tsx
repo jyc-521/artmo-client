@@ -8,6 +8,6 @@ export default function ProtectedRoute({ children }: { children: ReactNode }) {
   const { loading, isAuthenticated } = useAuth();
   const location = useLocation();
   if (loading) return <Loading label="로그인 상태를 확인하고 있어요" />;
-  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  if (!isAuthenticated) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   return children;
 }

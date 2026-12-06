@@ -18,7 +18,8 @@ export default function LoginPage() {
   const [params] = useSearchParams();
   const { isAuthenticated, refresh } = useAuth();
   const navigate = useNavigate();
-  const from = (useLocation().state as { from?: string } | null)?.from ?? '/me';
+  const askedFrom = (useLocation().state as { from?: string } | null)?.from;
+  const from = askedFrom ?? '/me';
   const callbackError = params.get('error');
   const notice = params.get('notice');
 
@@ -40,6 +41,11 @@ export default function LoginPage() {
   const notices = (
     <>
       {!authConfigured && <p className="notice">로그인 설정(Supabase 환경변수)이 아직 없어요.</p>}
+      {!notice && askedFrom?.startsWith('/me') && (
+        <p className="muted" role="status">
+          {askedFrom.includes('tab=history') ? '나의 기록은 로그인한 뒤 볼 수 있어요.' : '로그인하면 마이페이지에서 추천 기록과 저장한 작품을 볼 수 있어요.'}
+        </p>
+      )}
       {notice && <p className="muted" role="status">{notice}</p>}
       {callbackError && <p className="field-error" role="alert">{callbackError}</p>}
     </>
