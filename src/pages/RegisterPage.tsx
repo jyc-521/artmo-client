@@ -37,10 +37,10 @@ export default function RegisterPage() {
   if (sent) {
     return (
       <section className="hall auth-room">
-        <div className="stack auth-panel center">
+        <div className="stack auth-panel glass center">
         <h1 className="hall-title">가입 확인 메일을 보냈어요</h1>
         <p className="muted">메일의 링크를 누르면 가입이 끝나요.</p>
-        <Link to="/login" className="btn">로그인으로</Link>
+        <Link to="/login" className="glass-btn ghost plain">로그인으로</Link>
         </div>
       </section>
     );

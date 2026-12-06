@@ -366,7 +366,10 @@ const styles = css`
   .glass-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 96px; padding: 0 22px; border-radius: 12px;
     border: 0; background: #E9E1D4; color: #1F1B17; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background 0.2s ease; }
   .glass-btn:hover { background: #F3ECE1; }
-  .glass-btn.ghost { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(238, 231, 220, 0.18); color: ${r.text}; font-weight: 500; }
+  .glass-btn.ghost { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(238, 231, 220, 0.2); color: ${r.text}; font-weight: 500;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hall-head .glass-btn { min-height: 40px; min-width: 0; padding: 0 18px; font-size: 14px; font-weight: 600; }
+  .auth-panel.glass.center { align-items: center; text-align: center; }
   .glass-btn.ghost:hover { background: rgba(255, 255, 255, 0.07); }
   .hall a.glass-btn { color: ${r.text}; }
   .glass-btn:disabled { opacity: 0.5; cursor: not-allowed; }

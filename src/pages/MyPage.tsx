@@ -30,8 +30,8 @@ export default function MyPage() {
   useRoom();
   return (
     <section className="page wide hall stack">
-      <HallHeader eyebrow="MY ROOM" title={`${user?.name ?? ''}님의 ARTMO`}
-        action={<Link to="/" className="btn small">새 기분 쓰기</Link>} />
+      <HallHeader title={`${user?.name ?? ''}님의 ARTMO`}
+        action={<Link to="/" className="glass-btn ghost plain">새 기분 쓰기</Link>} />
       <div className="hall-tabs" role="tablist" aria-label="마이페이지 메뉴">
         {TABS.map((t) => (
           <button key={t.key} type="button" role="tab" className="tab" aria-selected={tab === t.key}

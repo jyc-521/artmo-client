@@ -27,7 +27,7 @@ export default function SponsorPage() {
 
   return (
     <section className="page wide hall">
-      <HallHeader eyebrow="SPONSOR" title="작품 협찬 신청" desc="승인되면 작품이 갤러리와 추천 후보에 올라가요." />
+      <HallHeader title="작품 협찬 신청" desc="승인되면 작품이 갤러리와 추천 후보에 올라가요." />
       <form className="stack hall-form" onSubmit={handleSubmit((v) => create.mutate(v))} noValidate>
         <div className="field">
           <label htmlFor="s-image">작품 이미지 주소 (https)</label>
