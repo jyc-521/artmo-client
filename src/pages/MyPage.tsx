@@ -119,15 +119,9 @@ function MySponsorships() {
 }
 
 function Account() {
-  const { user, refresh, logout } = useAuth();
-  const [name, setName] = useState(user?.name ?? '');
+  const { user, logout } = useAuth();
   const [confirming, setConfirming] = useState(false);
   const navigate = useNavigate();
-  const save = useMutation({
-    mutationFn: () => authService.updateProfile({ name: name.trim() }),
-    onSuccess: async () => { await refresh(); toast.success('이름을 바꿨어요.'); },
-    onError: (e) => toast.error(messageOf(e)),
-  });
   const deactivate = useMutation({
     mutationFn: authService.deactivate,
     onSuccess: async () => { await logout(); toast.info('계정을 비활성화했어요.'); navigate('/'); },
@@ -135,14 +129,10 @@ function Account() {
   });
   return (
     <div className="stack" style={{ maxWidth: 480 }}>
-      <form className="stack" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
-        <div className="field">
-          <label htmlFor="my-name">표시 이름</label>
-          <input id="my-name" className="input" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
-        </div>
+      <div className="stack tight">
+        <strong style={{ fontSize: 18 }}>{user?.name || '이름 없음'}</strong>
         <p className="muted" style={{ margin: 0, fontSize: 14 }}>{user?.email || '이메일 없음'} · {user?.provider} 로그인</p>
-        <button type="submit" className="btn" disabled={save.isPending || !name.trim() || name.trim() === user?.name}>저장</button>
-      </form>
+      </div>
       <button type="button" className="btn secondary" onClick={() => void logout().then(() => navigate('/'))}>로그아웃</button>
       <div className="card stack tight">
         <strong>계정 비활성화</strong>
