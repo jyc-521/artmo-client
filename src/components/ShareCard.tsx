@@ -49,9 +49,6 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
     `radial-gradient(ellipse 70% 38% at 50% 30%, ${r.glow}, transparent 70%)`,
     ambient && `url(${ambient.backdrop})`,
   ].filter(Boolean) as string[];
-  // 해석이 길면 그림 칸을 줄여(그림이 위로 올라감) 글 칸을 넓힌다. 아주 길면 글씨도 한 단계 작게.
-  const long = recommendation.interpretation.length > 170;
-  const quoteSize = long ? 30 : 34;
   const clamp = (lines: number) => ({ display: '-webkit-box', WebkitLineClamp: lines, WebkitBoxOrient: 'vertical' as const, overflow: 'hidden' });
   return (
     <div aria-hidden="true" style={{ position: 'fixed', left: -10000, top: 0, pointerEvents: 'none' }}>
@@ -67,33 +64,33 @@ const ShareCard = forwardRef<HTMLDivElement, { recommendation: Recommendation; a
           display: 'flex', flexDirection: 'column', padding: `${SAFE}px 72px ${SAFE}px`, boxSizing: 'border-box',
         }}
       >
-        <div style={{ height: 740, minHeight: 420, flex: '0 1 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ height: 740, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           {/* 캔버스에 그리려면 CORS가 필요해서 서버가 대신 받아 준 이미지를 쓴다. 테두리 없이 그림자만. */}
           <img src={`${baseURL}/api/artworks/${art.id}/image`} crossOrigin="anonymous" alt=""
             style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', boxShadow: `0 36px 80px ${r.shadow}` }} />
         </div>
 
         {/* 미술관 벽의 작품 설명판처럼: 작품명·작가·연도 */}
-        <div style={{ marginTop: 40, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 8, textShadow: TEXT_SHADOW }}>
+        <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', gap: 8, textShadow: TEXT_SHADOW }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 40, fontWeight: 700, lineHeight: 1.3, ...clamp(2) }}>{art.title}</span>
           <span style={{ fontSize: 26, color: r.textMuted }}>{art.artist}{art.year ? ` · ${art.year}` : ''}</span>
           {art.medium && <span style={{ fontSize: 22, color: r.textMuted, letterSpacing: 0.5 }}>{art.medium}</span>}
         </div>
-        <span style={{ marginTop: 28, flexShrink: 0, width: 80, height: 3, background: r.accent }} />
+        <span style={{ marginTop: 28, width: 80, height: 3, background: r.accent }} />
 
         {/* 사용자가 쓴 문장은 공유 카드에 드러내지 않는다. 작품이 건네는 해석을 큰따옴표로 보여 준다. */}
-        <p style={{ margin: '28px 0 0', flexShrink: 0, fontFamily: theme.font.serif, fontSize: quoteSize, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(12) }}>
+        <p style={{ margin: '28px 0 0', fontFamily: theme.font.serif, fontSize: 34, lineHeight: 1.55, fontWeight: 600, textShadow: TEXT_SHADOW, ...clamp(5) }}>
           <span style={{ color: r.accent }}>“</span>{recommendation.interpretation}<span style={{ color: r.accent }}>”</span>
         </p>
 
         {/* 스토리를 본 친구가 반응하도록: 지금 같이 있으면 좋은 사람(해석보다 작고 흐리게) */}
-        <p style={{ margin: '26px 0 0', flexShrink: 0, fontSize: 26, lineHeight: 1.5, color: r.textMuted, ...clamp(1) }}>
+        <p style={{ margin: '26px 0 0', fontSize: 26, lineHeight: 1.5, color: r.textMuted, ...clamp(1) }}>
           <span style={{ color: r.accent, opacity: 0.75 }}>지금 같이 있으면 좋은 사람</span>
           <span style={{ margin: '0 14px', opacity: 0.5 }}>·</span>
           <span style={{ color: r.text, opacity: 0.85 }}>{companionFor(recommendation.emotionTags)}</span>
         </p>
 
-        <div style={{ marginTop: 'auto', flexShrink: 0, paddingTop: 24, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <span style={{ fontFamily: theme.font.serif, fontSize: 36, fontWeight: 700, letterSpacing: 12, color: r.accent }}>ARTMO</span>
           <span style={{ fontSize: 24, color: r.textMuted }}>{MUSEUM[art.source] ?? ''}{art.isPublicDomain ? ' · 퍼블릭 도메인' : ''}</span>
         </div>
